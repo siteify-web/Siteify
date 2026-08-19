@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+
+# next.js build output
+.next/
+out/
+build/
+
+# logs
+*.log
+
+# env
+.env
+.env.*
+.env*.local
+!.env.example
+.dev.vars
+
+# os
+.DS_Store
+
+# typescript
+tsconfig.tsbuildinfo
+
+# local tooling / cache
+.wrangler/
+.claude/
+.eslintcache
+
+# opennext build output
+.open-next/

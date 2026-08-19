@@ -1,4 +1,4 @@
-export interface Env {
+interface Env {
   RESEND_API_KEY?: string;
   BRIEF_EMAIL_TO?: string;
   BRIEF_FROM_EMAIL?: string;
@@ -204,13 +204,15 @@ const sendToResend = async (
   }
 };
 
-export const onRequestPost = async ({
-  request,
-  env,
-}: {
-  request: Request;
-  env: Env;
-}): Promise<Response> => {
+export async function POST(request: Request): Promise<Response> {
+  const env: Env = {
+    RESEND_API_KEY: process.env.RESEND_API_KEY,
+    BRIEF_EMAIL_TO: process.env.BRIEF_EMAIL_TO,
+    BRIEF_FROM_EMAIL: process.env.BRIEF_FROM_EMAIL,
+    TELEGRAM_BOT_TOKEN: process.env.TELEGRAM_BOT_TOKEN,
+    TELEGRAM_CHAT_ID: process.env.TELEGRAM_CHAT_ID,
+  };
+
   if (request.method !== "POST") {
     return new Response(JSON.stringify({ ok: false, reason: "method" }), {
       status: 405,
@@ -287,4 +289,4 @@ export const onRequestPost = async ({
     (telegramOk && resendOk ? "+" : "") +
     (resendOk ? "mail" : "");
   return Response.json({ ok: true, id: id || "sent" });
-};
+}
