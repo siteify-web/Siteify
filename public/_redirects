@@ -1,0 +1,10 @@
+# Static export already emits folder/index.html per route; Cloudflare Pages serves
+# those natively. These 200-rewrites only normalize the slash-less variants.
+/brief              /brief/    200
+/contact            /contact/  200
+/work/vaultline     /work/vaultline/    200
+/work/promptforge   /work/promptforge/  200
+/work/haloskin      /work/haloskin/     200
+/work/carbontrail   /work/carbontrail/  200
+
+# No catch-all: unmatched paths get the real 404.html instead of the homepage.
