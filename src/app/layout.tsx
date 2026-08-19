@@ -102,9 +102,9 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             url: SITE_URL,
             logo: `${SITE_URL}/logo.svg`,
             description: metadata.description,
-            email: "hello@siteify.studio",
+            email: "hello@siteify.ir",
             sameAs: [
-              "https://instagram.com/siteify.studio",
+              "https://instagram.com/siteify.web",
               "https://x.com/siteify.studio",
               "https://linkedin.com/company/siteify",
               "https://dribbble.com/siteify",

@@ -1,66 +1,63 @@
-# Siteify — Deploying to Cloudflare Pages
+# Siteify — Deploying to Cloudflare Workers
 
-Siteify is a **fully static Next.js site** with one **Cloudflare Pages Function** (the brief form → Telegram + email). Deploying takes about 5 minutes.
+Siteify is a **Next.js app** deployed to **Cloudflare Workers** through **OpenNext** (`@opennextjs/cloudflare`). The brief form runs as a Next.js route handler (`src/app/api/brief/route.ts`) inside the same Worker → Telegram + email. Deploying takes about 5 minutes.
 
 ## How it works
 
-- `next.config.ts` sets `output: "export"` → `bun run build` produces a pure static site under `out/`.
-- `functions/api/brief.ts` is a **Pages Function** (a Worker) mounted at the same origin. Cloudflare Pages bundles it automatically — nothing extra to configure.
-- There is **no database**. All visible copy is compiled into the static export at build time (see *Editing copy*). The brief form is delivered straight to Telegram and email from the Function.
-
-## Option A — Git integration (recommended)
-
-1. Push this project to a GitHub/GitLab repo.
-2. Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-3. Pick the repo.
-4. Build settings:
-   - **Framework preset**: Next.js (Static HTML Export)
-   - **Build command**: `bun run build` (or `npm run build`)
-   - **Build output directory**: `out`
-5. **Set secrets** (see below) in **Settings → Environment variables** (Production).
-6. **Save and Deploy**. Future pushes auto-deploy.
-
-## Option B — Wrangler CLI
-
-```bash
-# One-time
-bun add -g wrangler
-wrangler login
-
-# From the project root — builds then deploys `out/`
-bun run pages:deploy
-# equivalent to: next build && wrangler pages deploy out
+```
+Next.js  ──►  OpenNext  ──►  Cloudflare Worker
 ```
 
-Wrangler reads `wrangler.jsonc` (`pages_build_output_dir = "out"`). If you don't own the custom domain `siteify.studio` yet, remove the `routes` block from that file before deploying.
+- `next build` builds the app (SSG + one dynamic route handler). `opennextjs-cloudflare build` then converts the `.next` output into a Worker under `.open-next/`.
+- `wrangler.jsonc` points `main` at `.open-next/worker.js` and `assets` at `.open-next/assets`.
+- `wrangler deploy` (v4.121+) detects the OpenNext project and hands off to `opennextjs-cloudflare deploy`.
+- There is **no database**. All visible copy is compiled at build time (see *Editing copy*). The brief form is delivered straight to Telegram and email from the route handler.
 
-## Option C — Direct upload
+## Git integration (recommended)
 
-1. Run `bun run build` locally → `out/`.
-2. Dashboard → **Workers & Pages** → **Create** → **Pages** → **Upload assets**.
-3. Drag the contents of `out/` in. (Pages Functions are **not** included in direct uploads — use Option A or B if you need the brief form.)
+1. Push this project to a GitHub repo.
+2. Cloudflare dashboard → **Workers & Pages** → **Create** → **Worker** → **Connect to Git**.
+3. Pick the repo.
+4. Build settings:
+   - **Build command**: `npx opennextjs-cloudflare build`
+   - **Deploy command**: `npx wrangler deploy`
+5. **Set secrets** (see below) in **Settings → Variables and Secrets** (Worker).
+6. **Save and Deploy**. Future pushes auto-deploy.
+
+## Local commands
+
+```bash
+# Build (Next.js → OpenNext → .open-next/)
+npm run build:cf        # = opennextjs-cloudflare build
+
+# Preview on the Workers runtime locally
+npm run preview
+
+# Deploy from the CLI (builds then deploys)
+npm run deploy
+```
 
 ## Required secrets
 
-Set each with the CLI below, or in **Pages → Settings → Environment variables**:
+Set each on the **Worker** (dashboard → Settings → Variables and Secrets → Secrets, or `wrangler secret put`):
 
 ```bash
-wrangler pages secret put TELEGRAM_BOT_TOKEN   # from @BotFather — the bot that receives briefs
-wrangler pages secret put TELEGRAM_CHAT_ID     # your chat id (get it from @userinfobot) or a channel/group id
-wrangler pages secret put RESEND_API_KEY       # https://resend.com — optional email archive
-wrangler pages secret put BRIEF_EMAIL_TO       # inbox that receives brief emails
+wrangler secret put TELEGRAM_BOT_TOKEN   # from @BotFather — the bot that receives briefs
+wrangler secret put TELEGRAM_CHAT_ID     # your chat id (get it from @userinfobot) or a channel/group id
+wrangler secret put RESEND_API_KEY       # https://resend.com — optional email archive
+wrangler secret put BRIEF_EMAIL_TO       # inbox that receives brief emails
 # optional:
-wrangler pages secret put BRIEF_FROM_EMAIL     # defaults to onboarding@resend.dev
+wrangler secret put BRIEF_FROM_EMAIL     # defaults to onboarding@resend.dev
 ```
 
-- The brief Function sends the full brief to Telegram as a clean Markdown `.md` file + a short HTML summary, and separately emails it via Resend.
-- The site works without any secrets (static pages); only the brief form needs them. If **no** channel is configured the Function returns `503`.
+- The route handler sends the full brief to Telegram as a clean Markdown `.md` file + a short HTML summary, and separately emails it via Resend. Env vars are read from `process.env` at runtime.
+- The site works without any secrets (static pages); only the brief form needs them. If **no** channel is configured the route returns `503`.
 
 ## Testing the brief form locally
 
 ```bash
-bun run build
-wrangler pages dev out
+npm run build:cf
+npm run preview     # serves the Worker locally via wrangler dev
 ```
 
 Then POST a sample brief (real Telegram secrets required to see delivery):
@@ -73,9 +70,10 @@ curl -X POST http://localhost:8788/api/brief \
 
 ## Configuration notes
 
-- `public/_headers` ships security headers (CSP, HSTS, etc.).
-- `public/_redirects` normalizes slash-less route variants (`/brief` → `/brief/`, work pages, …). There is no catch-all — unmatched paths get the real `404.html`.
-- `next.config.ts`: `trailingSlash: true` + `images.unoptimized` (static export requirement).
+- `next.config.ts`: `trailingSlash: true` + `images.unoptimized` (preserved behavior). Security headers ship via `headers()` so they apply to dynamic HTML/API responses on Workers.
+- `public/_headers` sets `Cache-Control` for static assets (`/_next/static/*`, `*.woff2`).
+- `public/_redirects` is inert on Workers (Pages-only) — Next.js routing handles trailing slashes.
+- `wrangler.jsonc` holds the Worker config: `nodejs_compat` flag, `ASSETS` binding, `WORKER_SELF_REFERENCE` service, and the `siteify.ir` custom-domain route.
 
 ## Editing copy
 
@@ -87,15 +85,15 @@ All visible text lives in one static object:
 src/content/copy.ts   →  export const t: Dict = { … }
 ```
 
-Edit any string there; the site updates automatically on rebuild. No code changes, no database, no API. The only other text is the brief email/TG labels inside `functions/api/brief.ts`.
+Edit any string there; the site updates automatically on rebuild. No code changes, no database, no API. The only other text is the brief email/TG labels inside `src/app/api/brief/route.ts`.
 
 ## Tech stack
 
-- Next.js 16 (App Router, static export), React 19
+- Next.js 16 (App Router), React 19
 - GSAP + Lenis — motion & smooth scroll (no hand-rolled scroll libraries)
 - Tailwind CSS 4
 - Custom fonts: **Morabba** (display) + **Vazir** (body), local in `src/fonts/`
-- Cloudflare Pages + one Pages Function (`functions/api/brief.ts`)
+- Cloudflare Workers via `@opennextjs/cloudflare` (OpenNext)
 - No backend, no database, no auth
 
 ## File structure
@@ -103,18 +101,19 @@ Edit any string there; the site updates automatically on rebuild. No code change
 ```
 src/
   app/                 # pages (page.tsx), layout, globals.css, sitemap, icon
+    api/brief/route.ts # route handler — brief form → Telegram + Resend email
   components/siteify/  # UI components (Hero, MenuOverlay, CaseStudy, …)
   content/copy.ts      # ← ALL site copy, Persian, single source of truth
   lib/                 # animations, lenis, magnet, wipe, pixels, split, site, …
   fonts/               # Morabba-VF.ttf
-functions/
-  api/brief.ts         # Pages Function — brief form → Telegram + Resend email
 public/                # static assets, _headers, _redirects
-out/                   # build output (generated, gitignored)
+.open-next/            # OpenNext build output (generated, gitignored)
+wrangler.jsonc         # Worker config (main/assets, bindings, siteify.ir route)
+open-next.config.ts    # OpenNext Cloudflare config
 ```
 
 ## Custom domain
 
-If you have the custom domain `siteify.studio`, keep the `routes` block in `wrangler.jsonc`. Otherwise remove it and deploy on the default `*.pages.dev` URL (or point a custom domain in the dashboard instead).
+The Worker is bound to `siteify.ir` via the `routes` block in `wrangler.jsonc`. Make sure the `siteify.ir` zone exists in your Cloudflare account and is proxied. To serve on a different domain (or none), update that block or manage the custom domain in the dashboard instead.
 
 — Siteify Studio

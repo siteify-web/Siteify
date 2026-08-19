@@ -1,4 +1,4 @@
-export const SITE_URL = "https://siteify.studio";
+export const SITE_URL = "https://siteify.ir";
 
 export const PROJECT_SLUGS = [
   "vaultline",

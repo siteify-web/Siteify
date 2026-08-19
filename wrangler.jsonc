@@ -21,6 +21,6 @@
     }
   ],
   "routes": [
-    { "pattern": "siteify.studio", "custom_domain": true }
+    { "pattern": "siteify.ir", "custom_domain": true }
   ]
 }
