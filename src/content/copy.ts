@@ -725,7 +725,7 @@ export const t: Dict = {
     done: "ارسال شد",
     progress: "مرحله",
     successTitle: "بریفت رسید.",
-    successBody: "تا ۴۸ ساعت آینده جواب می‌دهیم. اگر عجله‌ای، مستقیم بنویس.",
+    successBody: "تا ۴۸ ساعت آینده جواب می‌دیم. اگر عجله داری، ایمیل بفرست.",
     fields: {
       name: {
         label: "اسم",

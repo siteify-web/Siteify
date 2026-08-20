@@ -1,85 +1,69 @@
 # Siteify
 
-> An independent design studio building landing pages that refuse to look like templates.
+لندینگ پیجهایی که شبیه قالب نیستند.
+— Landing pages that refuse to look like templates.
 
-A brutalist-editorial single-page site, fully static, deployable to Cloudflare Pages.
+The studio's own site. A single-page narrative in black (`#0C0C0C`) with one fire-orange accent (`#FF4D00`), built for an Iranian audience in RTL Persian. It is the proof of the product: craft demonstrated through the execution, not described.
 
-## Quick start
+Runs as a full Next.js app on Cloudflare Workers via OpenNext. No backend, no database — the brief form posts to a route handler that lands in Telegram and email.
+
+## Run it
 
 ```bash
-# 1. Install dependencies
-bun install        # or: npm install
-
-# 2. Run the dev server
-bun run dev        # http://localhost:3000
-
-# 3. Lint
+bun install       # or: npm install
+bun run dev       # http://localhost:3000
 bun run lint
+bun run typecheck
 ```
 
-## Build for Cloudflare Pages
+## Build & deploy
 
 ```bash
-# Produces a static site in out/
-bun run build:cf
-
-# Or build + deploy in one go (requires `wrangler login` first)
-bun run pages:deploy
+bun run build:cf      # next build → OpenNext → .open-next/
+bun run preview       # serve the Worker locally (wrangler dev)
+bun run deploy        # build + deploy to Cloudflare
 ```
 
-See `deploy/DEPLOY.md` for the full deployment guide (Git integration, Wrangler CLI, direct upload).
+For Cloudflare's Git integration:
 
-## Language
+- **Build command:** `npx opennextjs-cloudflare build`
+- **Deploy command:** `npx wrangler deploy`
 
-- فارسی (RTL)
+Secrets (Telegram bot, Resend key) live on the Worker — see `deploy/DEPLOY.md`.
 
-## Customize content
+## Content
 
-All copy lives in `src/i18n/dictionaries.ts`. Edit the strings under `fa` — the UI updates automatically. No code changes required.
+All copy lives in one file:
 
-## Tech stack
+```
+src/content/copy.ts
+```
 
-- Next.js 16 (App Router, `output: "export"`)
-- Tailwind CSS 4
-- Fonts: Vazirmatn (UI), Space Grotesk (brand wordmark), Morabba (display)
-- Motion: GSAP + ScrollTrigger, Lenis smooth scroll, Three.js glass hero; all gated on `prefers-reduced-motion`
-- No backend, no database — pure static site
+Every string is Persian product truth. Edit it, rebuild, done. The only other text is the brief email/Telegram labels inside `src/app/api/brief/route.ts`.
 
-## Project structure
+## Structure
 
 ```
 src/
-  app/
-    layout.tsx           # fonts, metadata
-    page.tsx             # page composition
-    globals.css          # design system + brutalist styles
-  i18n/
-    dictionaries.ts      # all content (FA)
-    LanguageContext.tsx  # static language helpers
-  lib/
-    animations.ts        # GSAP + ScrollTrigger setup, useTitleReveal hook
-    lenis.ts             # global Lenis instance holder
-    threeHero.ts         # Three.js glass-torus hero renderer
-  components/siteify/
-    CustomCursor.tsx     # morphing cursor + noise overlay
-    Header.tsx           # sticky nav
-    MenuOverlay.tsx      # full-screen menu
-    SmoothScroll.tsx     # Lenis + GSAP/ScrollTrigger sync
-    Hero.tsx             # kinetic-typography hero
-    Marquee.tsx          # scrolling text strips
-    Manifesto.tsx        # asymmetric editorial manifesto
-    Services.tsx         # service row list
-    Process.tsx          # sticky-scroll process steps
-    Work.tsx             # project list with row-fill hover
-    Testimonials.tsx     # asymmetric testimonial grid
-    CTA.tsx              # final call-to-action
-    Footer.tsx           # giant wordmark footer
-
-public/
-  _headers               # Cloudflare security headers
-  _redirects             # SPA fallback
-wrangler.jsonc           # wrangler pages deploy config
-next.config.ts           # output: "export"
+  app/                 # routes: /, /about, /brief, /contact, /work/[slug]
+    api/brief/route.ts # brief form → Telegram + Resend email
+  components/siteify/  # Hero, Manifesto, FeaturedWork, Preloader, PixelWipe, …
+  content/copy.ts      # all Persian copy
+  lib/                 # animations, lenis, pixels, split, wipe, site, …
+  fonts/               # Morabba-VF.ttf
+public/                # static assets, _headers, _redirects
+wrangler.jsonc         # Worker config (bindings, siteify.ir route)
+open-next.config.ts    # OpenNext Cloudflare config
 ```
+
+## Stack
+
+- Next.js 16 (App Router) + React 19
+- Tailwind CSS 4
+- GSAP + ScrollTrigger, Lenis smooth scroll — all motion respects `prefers-reduced-motion`
+- Morabba (display, local variable font) + Vazirmatn (body, `next/font`)
+- Cloudflare Workers via `@opennextjs/cloudflare`
+
+Served at [siteify.ir](https://siteify.ir).
 
 — Siteify Studio
