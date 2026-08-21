@@ -5,6 +5,7 @@ import Link from "next/link";
 import { gsap } from "@/lib/animations";
 import { useWordScrub, useCountUp } from "@/lib/split";
 import { useMagnets } from "@/lib/magnet";
+import { BadgeRing } from "./BadgeRing";
 import { t } from "@/content/copy";
 
 /**
@@ -91,28 +92,7 @@ export function AboutTeaser() {
               <img src="/images/Me.jpeg" alt="سایتیفای — استودیو" loading="lazy" />
               <figcaption>{t.aboutTeaser.label}</figcaption>
             </figure>
-            <span className="badge" aria-hidden="true">
-              <svg viewBox="0 0 200 200">
-                <defs>
-                  <path
-                    id="badgeCircle"
-                    d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"
-                  />
-                </defs>
-                <circle className="bg" cx="100" cy="100" r="100" />
-                <text className="badge__text">
-                  <textPath href="#badgeCircle">
-                    SITEIFY WEB STUDIO · SITEIFY WEB STUDIO ·
-                  </textPath>
-                </text>
-                <g className="badge__center">
-                  <path
-                    d="M100 86 L104 96 L114 97 L106 104 L108 114 L100 109 L92 114 L94 104 L86 97 L96 96 Z"
-                    fill="#0c0c0c"
-                  />
-                </g>
-              </svg>
-            </span>
+            <BadgeRing />
           </div>
         </div>
 

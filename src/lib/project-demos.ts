@@ -1,59 +1,61 @@
-/** Per-project palette + demo skin, keyed by slug. */
 export type Skin = {
   bg: string;
   ink: string;
   accent: string;
   dim: string;
   line: string;
-  brand: string; // wordmark shown in the mini nav bar
-  demo: string; // which mini-page variant to render
+  brand: string;
+  demo: string;
 };
 
 export const SKINS: Record<string, Skin> = {
-  vaultline: {
-    bg: "#0b0c10",
+  default: {
+    bg: "#151516",
     ink: "#e6e8ee",
     accent: "#7d9bd1",
-    dim: "#1a1d26",
-    line: "#242a36",
-    brand: "Vaultline",
+    dim: "#1f2128",
+    line: "#282a34",
+    brand: "Siteify",
     demo: "chart",
   },
-  promptforge: {
-    bg: "#f7f7f4",
-    ink: "#101010",
-    accent: "#24995a",
-    dim: "#d9d9d2",
-    line: "#e2e2da",
-    brand: "Promptforge",
-    demo: "form",
+  adsify: {
+    bg: "#0a0a14",
+    ink: "#e4e4f0",
+    accent: "#7c6cff",
+    dim: "#151522",
+    line: "#23233a",
+    brand: "Adsify",
+    demo: "match",
   },
-  haloskin: {
-    bg: "#0d0e12",
-    ink: "#e7e4df",
-    accent: "#c9a27e",
-    dim: "#1c1c22",
-    line: "#26262e",
-    brand: "Haloskin",
-    demo: "orb",
+  mabnasazan: {
+    bg: "#e9e2d4",
+    ink: "#1c1915",
+    accent: "#b4552d",
+    dim: "#d9d0bd",
+    line: "#cfc5b0",
+    brand: "Mabnasazan",
+    demo: "arch",
   },
-  carbontrail: {
-    bg: "#0f1410",
-    ink: "#e3e7df",
-    accent: "#9db77e",
-    dim: "#1a2118",
-    line: "#27301f",
-    brand: "Carbontrail",
-    demo: "calc",
+  paladium: {
+    bg: "#141210",
+    ink: "#f0ede8",
+    accent: "#c9a86a",
+    dim: "#1f1d19",
+    line: "#2c2923",
+    brand: "Paladium",
+    demo: "fashion",
+  },
+  elaroze: {
+    bg: "#f6f1ee",
+    ink: "#2a2120",
+    accent: "#c97b7b",
+    dim: "#e9e0dc",
+    line: "#e0d5d0",
+    brand: "Elaroze",
+    demo: "boutique",
   },
 };
 
-/**
- * Mini-page markup rendered inside each work frame. Every project gets a
- * different composition (chart / signup form / product orb / live calc) — the
- * "فرمِ مخصوصِ برند" point made visual. Real Persian copy + real UI widgets
- * so the preview reads like the actual brand site, not a wireframe.
- */
 export const demoHTML = (demo: string, brand: string) => {
   const nav = `<div class="demo__nav"><b class="demo__brand">${brand}</b><span class="demo__menu"><i></i><i></i><i></i></span></div>`;
   const hero = (pill: string, title: string, sub: string) => `
@@ -62,7 +64,101 @@ export const demoHTML = (demo: string, brand: string) => {
       <h4 class="demo__title">${title}</h4>
       <p class="demo__sub">${sub}</p>
     </div>`;
+
   switch (demo) {
+    case "match":
+      return `
+        ${nav}
+        ${hero("AI مچمیکر · اینفلوئنسر مارکتینگ", "کریتورِ درست، برای برندِ تو", "در ۳ ثانیه، بر اساس داده‌های واقعی")}
+        <div class="demo__panel demo__panel--col">
+          <div class="demo__search">
+            <i class="demo__sicon"></i><span>حوزهٔ فعالیت برند را تایپ کن…</span>
+          </div>
+          <div class="demo__matchlist">
+            <div class="demo__matchrow">
+              <span class="demo__avatar"></span>
+              <span class="demo__minfo">
+                <b>کریتور پادکست</b>
+                <i>پادکست · ۴۵۰k فالوور</i>
+              </span>
+              <span class="demo__matchscore">٪۹۸</span>
+              <span class="demo__matchmeta">۸.۲٪ نرخ تعامل</span>
+            </div>
+            <div class="demo__matchrow">
+              <span class="demo__avatar"></span>
+              <span class="demo__minfo">
+                <b>کریتور تکنولوژی</b>
+                <i>تکنولوژی · ۱٫۲M فالوور</i>
+              </span>
+              <span class="demo__matchscore">٪۹۶</span>
+              <span class="demo__matchmeta">۶.۷٪ نرخ تعامل</span>
+            </div>
+            <div class="demo__matchrow">
+              <span class="demo__avatar"></span>
+              <span class="demo__minfo">
+                <b>کریتور سبک زندگی</b>
+                <i>لایف‌استایل · ۸۹۰k فالوور</i>
+              </span>
+              <span class="demo__matchscore">٪۹۳</span>
+              <span class="demo__matchmeta">۵.۴٪ نرخ تعامل</span>
+            </div>
+          </div>
+          <span class="demo__kpi"><b>+٪۴۱۸</b><i>ساین‌آپ / ۳۰ روز</i></span>
+        </div>`;
+    case "arch":
+      return `
+        ${nav}
+        ${hero("معماری · مهندسی ساختمان", "فضایی که اعتماد می‌سازد", "پروژه‌های معماری، به‌مثابهٔ داستان")}
+        <div class="demo__panel demo__panel--col">
+          <div class="demo__archmeta">
+            <span><b>موقعیت</b><i>تهران، زعفرانیه</i></span>
+            <span><b>سال</b><i>۱۴۰۴</i></span>
+            <span><b>مساحت</b><i>۴٬۸۰۰ م²</i></span>
+          </div>
+          <img class="demo__archimg" src="/images/Azadi-Tower.png" alt="" aria-hidden="true" />
+        </div>`;
+    case "fashion":
+      return `
+        ${nav}
+        ${hero("فشن · پوشاک کامل", "سبک، نه تخفیف", "کالکشن کامل زنانه و مردانه")}
+        <div class="demo__panel">
+          <div class="demo__tiles">
+            <div class="demo__tile">
+              <div class="demo__tileblock" style="background:#2a2722"></div>
+              <b>کت کژوال</b><i>از ۳٫۲</i>
+            </div>
+            <div class="demo__tile">
+              <div class="demo__tileblock" style="background:#b99a6f"></div>
+              <b>پالتو زمستانی</b><i>از ۵٫۸</i>
+            </div>
+            <div class="demo__tile">
+              <div class="demo__tileblock" style="background:#3f322a"></div>
+              <b>اکسسوری</b><i>از ۰٫۹</i>
+            </div>
+          </div>
+          <span class="demo__kpi"><b>۲.۵×</b><i>ROAS ترافیک سرد</i></span>
+        </div>`;
+    case "boutique":
+      return `
+        ${nav}
+        ${hero("لباس زیر · خرید مطمئن", "راحتی که حسش می‌کنی", "راهنمای سایز دقیق · خرید خصوصی")}
+        <div class="demo__panel">
+          <div class="demo__tiles">
+            <div class="demo__tile">
+              <div class="demo__tileblock" style="background:#d9bbb5"></div>
+              <b>ست ساتن</b><i>از ۱٫۴</i>
+            </div>
+            <div class="demo__tile">
+              <div class="demo__tileblock" style="background:#c2a09d"></div>
+              <b>بند راحت</b><i>از ۰٫۸</i>
+            </div>
+            <div class="demo__tile">
+              <div class="demo__tileblock" style="background:#e7cec9"></div>
+              <b>پیژامه</b><i>از ۱٫۹</i>
+            </div>
+          </div>
+          <span class="demo__kpi"><b>-٪۶۰</b><i>نرخ مرجوعی</i></span>
+        </div>`;
     case "chart":
       return `
         ${nav}
@@ -76,57 +172,6 @@ export const demoHTML = (demo: string, brand: string) => {
             <path class="demo__line" d="M0 52 C24 48 40 40 62 42 C84 44 96 26 122 24 C148 22 170 12 200 8"/>
             <circle class="demo__dot" cx="122" cy="24" r="2.5"/>
           </svg>
-        </div>`;
-    case "form":
-      return `
-        ${nav}
-        ${hero("ابزار AI · YC W25", "پرامپت را بنویس، بقیه با ما", "دقیق‌ترین خروجی مدل، هر بار")}
-        <div class="demo__panel">
-          <span class="demo__wait">
-            <b class="demo__waitnum">۱۲٬۰۰۰<b>+</b></b>
-            <i class="demo__waitlbl">ویت‌لیست در هفتهٔ لانچ</i>
-          </span>
-          <form class="demo__form" action="#">
-            <input type="email" placeholder="ایمیل شما" aria-label="ایمیل"/>
-            <button type="button">شروع</button>
-          </form>
-        </div>`;
-    case "orb":
-      return `
-        ${nav}
-        ${hero("اسکین‌کر · مولکولی", "پوست، با منطقِ فرمول", "سیستم موشن شیمیایی برای برند سری A")}
-        <div class="demo__panel">
-          <svg class="demo__molec" viewBox="0 0 60 60">
-            <circle cx="30" cy="30" r="20"/>
-            <ellipse cx="30" cy="30" rx="20" ry="8"/>
-            <ellipse cx="30" cy="30" rx="20" ry="14"/>
-            <line x1="30" y1="10" x2="30" y2="50"/>
-            <line x1="10" y1="30" x2="50" y2="30"/>
-            <circle class="demo__atom" cx="30" cy="30" r="3"/>
-            <circle class="demo__atom" cx="46" cy="20" r="2"/>
-            <circle class="demo__atom" cx="20" cy="42" r="2"/>
-          </svg>
-          <div class="demo__shoplist">
-            <span class="demo__prod"><b>سرم C</b><i>٪۱۸</i></span>
-            <span class="demo__prod"><b>پاک‌کننده</b><i>٪۱۲</i></span>
-            <span class="demo__prod"><b>محافظ</b><i>٪۲۰</i></span>
-          </div>
-        </div>`;
-    case "calc":
-      return `
-        ${nav}
-        ${hero("ESG · سازمانی", "اندازه بگیر، نه شعار", "هزینهٔ «نکردن» را زنده ببین")}
-        <div class="demo__panel">
-          <span class="demo__kpi"><b>-٪۲۷</b><i>هزینهٔ عدم اقدام / سال</i></span>
-          <div class="demo__calc">
-            <input type="text" value="۸٬۴۰۰" dir="ltr" aria-label="عدد" readonly/>
-            <span class="demo__calcrow">
-              <i>×</i><b class="demo__calcval">۱۲.۴</b><i>تن CO₂e</i>
-            </span>
-            <span class="demo__calcrow">
-              <i>=</i><b class="demo__calcval">۱۰۴٬۱۶۰</b><i>تن / سال</i>
-            </span>
-          </div>
         </div>`;
     default:
       return `${nav}${hero("", "", "")}`;

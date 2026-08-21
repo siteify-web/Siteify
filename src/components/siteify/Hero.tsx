@@ -158,11 +158,13 @@ export function Hero() {
       </div>
 
       <div className="idx-scroll">
+        <span className="idx-scroll__label">{t.hero.brand}</span>
         <div className="scroll-downs" aria-hidden="true">
           <div className="mousey">
             <div className="scroller" />
           </div>
         </div>
+        <span className="idx-scroll__label">{t.hero.tagline}</span>
       </div>
     </section>
   );

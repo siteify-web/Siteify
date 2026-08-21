@@ -1200,21 +1200,35 @@ body.-menu .menu {
   color: var(--orange);
 }
 .idx-scroll {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  width: 5rem;
-  margin-inline: auto;
+  width: 100%;
+  padding-inline: var(--pad);
   opacity: 1;
   position: absolute;
   bottom: 3vh;
   inset-inline: 0;
   z-index: 2;
 }
+.idx-scroll__label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--mut);
+  font-family: var(--font-vazir), "Vazirmatn", sans-serif;
+  white-space: nowrap;
+}
+.idx-scroll__label:first-child {
+  justify-self: start;
+}
+.idx-scroll__label:last-child {
+  justify-self: end;
+}
 .scroll-downs {
+  justify-self: center;
   width: 34px;
   height: 55px;
-  margin: auto;
   transform: scale(0.6);
   transform-origin: center;
 }
@@ -1769,6 +1783,10 @@ body.-menu .menu {
   align-items: flex-end;
   gap: clamp(8px, 1.2vw, 16px);
 }
+.demo__panel--col {
+  flex-direction: column;
+  align-items: stretch;
+}
 .demo__kpi {
   display: flex;
   flex-direction: column;
@@ -1951,6 +1969,152 @@ body.-menu .menu {
   color: var(--p-ink);
   direction: ltr;
 }
+/* ── Demo: AI match (Adsify) ── */
+.demo__search {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 0.7vw, 10px);
+  border: 1px solid var(--p-line);
+  background: var(--p-dim);
+  color: var(--p-ink);
+  border-radius: clamp(6px, 0.7vw, 10px);
+  padding: clamp(5px, 0.7vh, 9px) clamp(8px, 1vw, 14px);
+  font-size: clamp(8px, 0.9vw, 12px);
+  opacity: 0.9;
+}
+.demo__sicon {
+  width: clamp(7px, 0.8vw, 11px);
+  height: clamp(7px, 0.8vw, 11px);
+  border: 1.5px solid var(--p-accent);
+  border-radius: 50%;
+  position: relative;
+  flex: none;
+}
+.demo__sicon::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 1.5px;
+  background: var(--p-accent);
+  transform: rotate(45deg);
+  left: 6px;
+  top: 6px;
+}
+.demo__matchlist {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 0.6vh, 8px);
+  flex: 1;
+}
+.demo__matchrow {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 0.7vw, 10px);
+  border: 1px solid var(--p-line);
+  background: var(--p-dim);
+  border-radius: clamp(5px, 0.6vw, 9px);
+  padding: clamp(5px, 0.7vh, 9px) clamp(8px, 1vw, 14px);
+}
+.demo__avatar {
+  width: clamp(16px, 2vw, 26px);
+  height: clamp(16px, 2vw, 26px);
+  border-radius: 50%;
+  background: var(--p-accent);
+  flex: none;
+  opacity: 0.85;
+}
+.demo__minfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+.demo__minfo b {
+  font-family: var(--font-vazir), "Vazirmatn", sans-serif;
+  font-weight: 700;
+  font-size: clamp(8px, 0.9vw, 12px);
+  color: var(--p-ink);
+}
+.demo__minfo i {
+  font-style: normal;
+  font-size: clamp(7px, 0.75vw, 10px);
+  color: var(--p-ink);
+  opacity: 0.55;
+}
+.demo__matchscore {
+  font-family: var(--font-morabba), "Morabba", sans-serif;
+  font-weight: 800;
+  font-size: clamp(10px, 1.3vw, 18px);
+  color: var(--p-accent);
+  direction: ltr;
+}
+.demo__matchmeta {
+  font-size: clamp(7px, 0.75vw, 10px);
+  color: var(--p-ink);
+  opacity: 0.6;
+  white-space: nowrap;
+}
+/* ── Demo: architecture (Mabnasazan) ── */
+.demo__archimg {
+  display: block;
+  width: 66%;
+  max-height: 62%;
+  object-fit: contain;
+  margin-top: auto;
+  margin-inline: auto;
+  flex: none;
+  opacity: 0.95;
+}
+.demo__archmeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.demo__archmeta span {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: clamp(7px, 0.75vw, 10px);
+  color: var(--p-ink);
+}
+.demo__archmeta b {
+  font-weight: 400;
+  opacity: 0.5;
+}
+.demo__archmeta i {
+  font-style: normal;
+  font-weight: 700;
+  font-family: var(--font-vazir), "Vazirmatn", sans-serif;
+}
+/* ── Demo: product tiles (Paladium / Elaroze) ── */
+.demo__tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(5px, 0.7vw, 10px);
+}
+.demo__tile {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2px, 0.3vh, 5px);
+}
+.demo__tileblock {
+  height: clamp(30px, 5vh, 56px);
+  border-radius: clamp(4px, 0.5vw, 8px);
+  opacity: 0.9;
+}
+.demo__tile b {
+  font-family: var(--font-vazir), "Vazirmatn", sans-serif;
+  font-weight: 700;
+  font-size: clamp(8px, 0.9vw, 12px);
+  color: var(--p-ink);
+}
+.demo__tile i {
+  font-style: normal;
+  font-size: clamp(7px, 0.75vw, 10px);
+  color: var(--p-ink);
+  opacity: 0.55;
+}
 .wfull__ui {
   position: absolute;
   inset: 0;
@@ -1977,12 +2141,32 @@ body.-menu .menu {
   padding: 0 8px;
 }
 .wfull__name {
-  font-weight: 600;
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  font-family: var(--font-morabba), var(--font-vazir), "Vazirmatn", sans-serif;
+  font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 0.95;
   font-size: clamp(56px, 10.5vw, 180px);
   transition: color 0.3s;
   color: var(--p-ink, var(--grey));
+}
+.wfull__name-ghost {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  font-family: var(--font-morabba), var(--font-vazir), "Vazirmatn", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  font-size: clamp(56px, 10.5vw, 180px);
+  color: transparent;
+  -webkit-text-stroke: 1px var(--p-ink, rgba(255, 255, 255, 0.9));
+  opacity: 0.7;
+  pointer-events: none;
+  white-space: nowrap;
+  transform: translate(-0.06em, 0.06em);
 }
 .wfull.-hov .wfull__name {
   color: var(--p-accent, #fff);
@@ -2129,11 +2313,31 @@ body.-menu .menu {
   gap: 8px;
 }
 .mslide__name {
-  font-weight: 600;
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  font-family: var(--font-morabba), var(--font-vazir), "Vazirmatn", sans-serif;
+  font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 0.95;
   font-size: clamp(40px, 12vw, 76px);
   color: var(--p-ink, var(--grey));
+}
+.mslide__name-ghost {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  font-family: var(--font-morabba), var(--font-vazir), "Vazirmatn", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  font-size: clamp(40px, 12vw, 76px);
+  color: transparent;
+  -webkit-text-stroke: 1px var(--p-ink, rgba(255, 255, 255, 0.9));
+  opacity: 0.7;
+  pointer-events: none;
+  white-space: nowrap;
+  transform: translate(-0.06em, 0.06em);
 }
 .mslide__cta {
   font-size: 11px;
@@ -2195,11 +2399,12 @@ body.-menu .menu {
 }
 .services__intro {
   font-weight: 600;
+  font-family: var(--font-morabba), var(--font-vazir), "Vazirmatn", sans-serif;
   letter-spacing: -0.03em;
   line-height: 0.98;
   font-size: clamp(34px, 5vw, 80px);
   margin: 22px 0 clamp(36px, 6vh, 64px);
-  max-width: 16ch;
+  max-width: 22ch;
 }
 .srv {
   border-top: 2px solid var(--black);
@@ -2224,7 +2429,7 @@ body.-menu .menu {
 }
 .srv__name {
   font-family: var(--font-morabba), var(--font-vazir), "Vazirmatn", sans-serif;
-  font-weight: 600;
+  font-weight: 300;
   letter-spacing: -0.025em;
   line-height: 1;
   font-size: clamp(26px, 4.6vw, 64px);
@@ -2357,7 +2562,7 @@ body.-menu .menu {
   aspect-ratio: 1 / 1;
   overflow: hidden;
   position: relative;
-  background: var(--grey-2);
+  background: #000;
   border-radius: 16px;
 }
 .about__portrait img {
@@ -2392,29 +2597,54 @@ body.-menu .menu {
   height: 130px;
   z-index: 3;
   pointer-events: none;
+  background: var(--orange);
+  border-radius: 50%;
+  overflow: hidden;
 }
-.badge svg {
-  width: 100%;
-  height: 100%;
-  animation: spin 12s linear infinite;
+.badge .ring {
+  --inner-angle: calc((360 / var(--char-count)) * 1deg);
+  --radius: calc((var(--character-width, 1.05) / sin(var(--inner-angle))) * -1ch);
+  position: absolute;
+  inset: 0;
 }
-.badge text.badge__text {
+.badge .char {
+  display: inline-block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
   font-family: var(--font-vazir), "Vazirmatn", sans-serif;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.2em;
   text-transform: uppercase;
-  fill: var(--black);
+  color: var(--black);
+  transform: translate(-50%, -50%)
+    rotate(calc(var(--inner-angle) * var(--char-index)))
+    translateY(var(--radius));
 }
-.badge circle.bg {
-  fill: var(--orange);
+.badge__center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 1;
 }
-.badge .badge__center {
-  animation: spin 12s linear infinite reverse;
+.badge__center svg {
+  width: 22px;
+  height: 22px;
 }
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
+@supports not (top: calc(sin(1) * 1px)) {
+  .badge .char {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .badge .ring {
+    animation: ring-spin 12s linear infinite;
+  }
+  @keyframes ring-spin {
+    to {
+      transform: rotate(360deg);
+    }
   }
 }
 .about__right p {
@@ -2476,6 +2706,10 @@ body.-menu .menu {
     inset-inline-end: -10px;
     width: 100px;
     height: 100px;
+    --character-width: 1.02;
+  }
+  .badge .char {
+    font-size: 9.5px;
   }
 }
 
@@ -2697,7 +2931,8 @@ body.-menu .menu {
   animation-duration: 26s;
 }
 .mq b {
-  font-weight: 600;
+  font-weight: 200;
+  font-family: var(--font-morabba), var(--font-vazir), "Vazirmatn", sans-serif;
   letter-spacing: -0.02em;
   line-height: 1;
   font-size: clamp(26px, 3.6vw, 56px);
@@ -2705,6 +2940,9 @@ body.-menu .menu {
 }
 .mq b.-ghost {
   color: #242422;
+}
+.mq b.-orange {
+  color: var(--orange);
 }
 @keyframes mq {
   to {
@@ -3117,6 +3355,7 @@ body.-menu .menu {
   padding: 0 var(--pad) clamp(30px, 6vh, 60px);
 }
 .windex__head h1 {
+  font-family: var(--font-morabba), var(--font-vazir), "Vazirmatn", sans-serif;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: -0.035em;
@@ -3327,11 +3566,12 @@ body.-menu .menu {
   align-items: center;
 }
 .ahero h1 {
-  font-weight: 600;
+  font-family: var(--font-morabba), var(--font-vazir), "Vazirmatn", sans-serif;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: -0.035em;
-  line-height: 0.95;
-  font-size: clamp(52px, 9.5vw, 150px);
+  line-height: 1.1;
+  font-size: clamp(52px, 7.5vw, 150px);
   margin: 18px 0 26px;
 }
 .ahero h1 .line {
@@ -3345,6 +3585,7 @@ body.-menu .menu {
   color: var(--mut);
   font-size: clamp(16px, 1.5vw, 21px);
   max-width: 44ch;
+  text-align: justify;
 }
 .ahero__right .about__portraitWrap {
   max-width: 520px;
@@ -3393,6 +3634,9 @@ body.-menu .menu {
 .mq b.-ghost {
   color: #242422;
 }
+.mq b.-orange {
+  color: var(--orange);
+}
 @keyframes mq {
   to {
     transform: translateX(50%);
@@ -3417,13 +3661,16 @@ body.-menu .menu {
   line-height: 0.98;
   font-size: clamp(32px, 4.6vw, 72px);
   max-width: 14ch;
+  font-family: var(--font-morabba), var(--font-vazir), "Vazirmatn", sans-serif;
 }
+
 .abio__copy p {
   color: var(--mut);
   font-size: clamp(16px, 1.5vw, 21px);
   line-height: 1.55;
   margin-bottom: 1.1em;
   max-width: 52ch;
+  text-align: justify;
 }
 .abio__copy p .w {
   display: inline-block;
@@ -3779,6 +4026,44 @@ body.-menu .menu {
   line-height: 1.6;
   max-width: 40ch;
   margin-top: 16px;
+}
+
+/* ── Error pages ── */
+.display-hero--error {
+  font-family: var(--font-morabba), "Morabba", sans-serif;
+}
+
+/* Sad Mac sprite — pixel art via box-shadow, no text */
+.err-sadmac {
+  font-size: 6px;
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+  padding: 0 0 3em;
+  width: 100%;
+}
+.err-sadmac .sad-mac {
+  margin: 0;
+  width: 23em;
+  height: 30em;
+}
+.err-sadmac .sad-mac:before {
+  content: "";
+  display: block;
+  width: 1em;
+  height: 1em;
+  transform: translate(-1em, -1em);
+  box-shadow: 1em 1em, 23em 1em, 4em 3em, 5em 3em, 6em 3em, 7em 3em, 8em 3em, 9em 3em, 10em 3em, 11em 3em, 12em 3em, 13em 3em, 14em 3em, 15em 3em, 16em 3em, 17em 3em, 18em 3em, 19em 3em, 20em 3em, 3em 4em, 21em 4em, 3em 5em, 21em 5em, 3em 6em, 7em 6em, 9em 6em, 15em 6em, 17em 6em, 21em 6em, 3em 7em, 8em 7em, 16em 7em, 21em 7em, 3em 8em, 7em 8em, 9em 8em, 15em 8em, 17em 8em, 21em 8em, 3em 9em, 21em 9em, 3em 10em, 10em 10em, 13em 10em, 21em 10em, 3em 11em, 11em 11em, 12em 11em, 21em 11em, 3em 12em, 21em 12em, 3em 13em, 10em 13em, 11em 13em, 12em 13em, 13em 13em, 14em 13em, 21em 13em, 3em 14em, 9em 14em, 15em 14em, 16em 14em, 21em 14em, 3em 15em, 17em 15em, 21em 15em, 3em 16em, 21em 16em, 4em 17em, 5em 17em, 6em 17em, 7em 17em, 8em 17em, 9em 17em, 10em 17em, 11em 17em, 12em 17em, 13em 17em, 14em 17em, 15em 17em, 16em 17em, 17em 17em, 18em 17em, 19em 17em, 20em 17em, 3em 22em, 4em 22em, 5em 22em, 14em 22em, 15em 22em, 16em 22em, 17em 22em, 18em 22em, 19em 22em, 20em 22em, 1em 27em, 2em 27em, 3em 27em, 4em 27em, 5em 27em, 6em 27em, 7em 27em, 8em 27em, 9em 27em, 10em 27em, 11em 27em, 12em 27em, 13em 27em, 14em 27em, 15em 27em, 16em 27em, 17em 27em, 18em 27em, 19em 27em, 20em 27em, 21em 27em, 22em 27em, 23em 27em, 1em 28em, 23em 28em, 1em 29em, 23em 29em, 1em 30em, 23em 30em;
+}
+@media screen and (min-width: 720px) {
+  .err-sadmac {
+    font-size: 7px;
+  }
+}
+@media screen and (min-width: 1440px) {
+  .err-sadmac {
+    font-size: 8px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

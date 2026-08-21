@@ -39,7 +39,7 @@ export function FeaturedWork() {
     const fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
 
     const fullHTML = (p: (typeof projects)[number], i: number) => {
-      const skin = SKINS[p.slug] ?? SKINS.vaultline;
+      const skin = SKINS[p.slug] ?? SKINS.default;
       const vars = `--p-bg:${skin.bg};--p-ink:${skin.ink};--p-accent:${skin.accent};--p-dim:${skin.dim};--p-line:${skin.line}`;
       return `
       <a class="wfull" data-pid="${p.slug}" data-cursor="${t.cursor.readCase}" href="/work/${p.slug}/" aria-label="${p.title} — باز کردن پرونده" style="${vars}">
@@ -49,7 +49,7 @@ export function FeaturedWork() {
         </div>
         <span class="wfull__ui">
           <span class="wfull__tags">${p.category}<i>·</i>${p.year}</span>
-          <span class="wfull__name" dir="ltr">${p.title}</span>
+          <span class="wfull__name">${p.titleFa}<span class="wfull__name-ghost" aria-hidden="true">${p.titleFa}</span></span>
         </span>
       </a>`;
     };
@@ -88,7 +88,7 @@ export function FeaturedWork() {
       a.setAttribute("data-pid", p.slug);
       a.setAttribute("data-cursor", t.cursor.readCase);
       a.setAttribute("aria-label", `${p.title} — باز کردن پرونده`);
-      const skin = SKINS[p.slug] ?? SKINS.vaultline;
+      const skin = SKINS[p.slug] ?? SKINS.default;
       const vars = `--p-bg:${skin.bg};--p-ink:${skin.ink};--p-accent:${skin.accent};--p-dim:${skin.dim};--p-line:${skin.line}`;
       a.style.cssText = vars;
       a.innerHTML = `
@@ -102,10 +102,9 @@ export function FeaturedWork() {
             <span class="mslide__tags">${p.category}</span>
           </span>
           <span class="mslide__foot">
-            <span class="mslide__name" dir="ltr">${p.title}</span>
+            <span class="mslide__name">${p.titleFa}<span class="mslide__name-ghost" aria-hidden="true">${p.titleFa}</span></span>
             <span class="mslide__cta">${t.featured.allWork} <b>↗</b></span>
-          </span>
-        </span>`;
+          </span>`;
       ms.appendChild(a);
     });
     wshow.insertAdjacentElement("afterend", ms);

@@ -25,7 +25,7 @@ export function CaseStudy({
   const root = useRef<HTMLElement | null>(null);
   const wipe = useWipe();
   const router = useRouter();
-  const skin = SKINS[project.slug] ?? SKINS.vaultline;
+  const skin = SKINS[project.slug] ?? SKINS.default;
 
   useEffect(() => {
     const el = root.current;

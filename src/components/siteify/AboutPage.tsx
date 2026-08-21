@@ -8,6 +8,7 @@ import { useMagnets } from "@/lib/magnet";
 import { t } from "@/content/copy";
 import { PixelStrip } from "./PixelStrip";
 import { Services } from "./Services";
+import { BadgeRing } from "./BadgeRing";
 import { useWipe } from "@/lib/wipe";
 
 /**
@@ -100,10 +101,13 @@ export function AboutPage() {
     wipe?.(t.cursor.nextUp, () => router.push(href));
   };
 
-  const renderMarquee = (items: { t: string; ghost?: boolean }[]) => (
+  const renderMarquee = (items: { t: string; ghost?: boolean; orange?: boolean }[]) => (
     <>
       {[...items, ...items].map((w, i) => (
-        <b key={i} className={w.ghost ? "-ghost" : ""}>
+        <b
+          key={i}
+          className={`${w.ghost ? "-ghost" : ""} ${w.orange ? "-orange" : ""}`}
+        >
           {w.t}
         </b>
       ))}
@@ -135,28 +139,7 @@ export function AboutPage() {
             <figure className="about__portrait">
               <img id="aPortrait" src="/images/Me.jpeg" alt="سایتیفای — استودیو" />
             </figure>
-            <span className="badge" aria-hidden="true">
-              <svg viewBox="0 0 200 200">
-                <defs>
-                  <path
-                    id="badgeCircle2"
-                    d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"
-                  />
-                </defs>
-                <circle className="bg" cx="100" cy="100" r="100" />
-                <text className="badge__text">
-                  <textPath href="#badgeCircle2">
-                    SITEIFY WEB STUDIO · SITEIFY WEB STUDIO ·
-                  </textPath>
-                </text>
-                <g className="badge__center">
-                  <path
-                    d="M100 86 L104 96 L114 97 L106 104 L108 114 L100 109 L92 114 L94 104 L86 97 L96 96 Z"
-                    fill="#0c0c0c"
-                  />
-                </g>
-              </svg>
-            </span>
+            <BadgeRing />
           </div>
         </div>
       </section>
