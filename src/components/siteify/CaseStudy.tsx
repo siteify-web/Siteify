@@ -4,8 +4,10 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { gsap, ScrollTrigger } from "@/lib/animations";
+import { useWordScrub } from "@/lib/split";
 import { t } from "@/content/copy";
 import { PixelStrip } from "./PixelStrip";
+import { ProjectGallery } from "./ProjectGallery";
 import { useWipe } from "@/lib/wipe";
 import { SKINS, demoHTML } from "@/lib/project-demos";
 
@@ -26,6 +28,13 @@ export function CaseStudy({
   const wipe = useWipe();
   const router = useRouter();
   const skin = SKINS[project.slug] ?? SKINS.default;
+
+  useWordScrub(root, {
+    selector: "[data-words]",
+    start: "top 88%",
+    end: "bottom 45%",
+    dim: 0.18,
+  });
 
   useEffect(() => {
     const el = root.current;
@@ -74,7 +83,7 @@ export function CaseStudy({
           delay: 0.4,
         });
         el.querySelectorAll<HTMLElement>(
-          ".case__block,.case__intro,.case__stats div"
+          ".case__block h3,.case__intro,.case__stats div"
         ).forEach((block) => {
           gsap.from(block, {
             y: 50,
@@ -152,10 +161,16 @@ export function CaseStudy({
 
       <div className="case__block">
         <h3>
+          <span className="case__block-no num">۰۱</span>
           {t.projectPage.problemLabel} <span className="o">·</span>
         </h3>
-        <div>
-          <p>{project.story.challenge}</p>
+        <div className="case__block-body">
+          <p className="case__block-lead" data-words>
+            {project.story.challenge.context}
+          </p>
+          <p className="case__block-core" data-words>
+            {project.story.challenge.core}
+          </p>
         </div>
       </div>
 
@@ -189,10 +204,19 @@ export function CaseStudy({
 
       <div className="case__block">
         <h3>
+          <span className="case__block-no num">۰۲</span>
           {t.projectPage.approachLabel} <span className="o">·</span>
         </h3>
-        <div>
-          <p>{project.story.approach}</p>
+        <div className="case__block-body">
+          {project.story.approach.steps.map((s) => (
+            <div className="case__step" key={s.no}>
+              <span className="case__step-no num">{s.no}</span>
+              <div>
+                <h4>{s.title}</h4>
+                <p data-words>{s.text}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -208,6 +232,8 @@ export function CaseStudy({
           </div>
         ))}
       </div>
+
+      <ProjectGallery images={project.gallery ?? [project.image]} alt={project.title} />
 
       <PixelStrip tone="toGrey" dir="up" />
 

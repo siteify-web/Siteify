@@ -109,7 +109,12 @@ export function Services({
             <div key={s.no} className="srv">
               <button className="srv__head" aria-expanded="false">
                 <span className="srv__idx num">{s.no}</span>
-                <span className="srv__name">{s.title}</span>
+                <span className="srv__name">
+                  {s.title}
+                  <span className="srv__name-ghost" aria-hidden="true">
+                    {s.title}
+                  </span>
+                </span>
                 <span className="srv__count num" dir="ltr">
                   {s.code}
                 </span>

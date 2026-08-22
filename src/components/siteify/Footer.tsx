@@ -48,7 +48,7 @@ export function Footer() {
       <div className="px-[var(--pad)]">
         <div className="foot__cta">
           <a
-            href="/brief/"
+            href="/contact/"
             className="foot__talk"
             data-cursor-ring
             data-magnet="0.06"

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { gsap } from "@/lib/animations";
 import { useWordScrub, useCountUp } from "@/lib/split";
@@ -29,6 +29,22 @@ export function AboutPage() {
   });
   useCountUp(root);
   useMagnets(root);
+
+  // Both marquee strips move at the same calm speed (px/s) — the loop travels
+  // half the strip, so duration scales with the measured strip width.
+  useEffect(() => {
+    const SPEED = 50;
+    const setDurations = () => {
+      root.current?.querySelectorAll<HTMLElement>(".mq__in").forEach((el) => {
+        const dur = el.offsetWidth / 2 / SPEED;
+        el.style.animationDuration = `${dur}s`;
+      });
+    };
+    setDurations();
+    document.fonts?.ready?.then(setDurations).catch(() => {});
+    window.addEventListener("resize", setDurations);
+    return () => window.removeEventListener("resize", setDurations);
+  }, []);
 
   useEffect(() => {
     const mm = gsap.matchMedia();
@@ -103,14 +119,16 @@ export function AboutPage() {
 
   const renderMarquee = (items: { t: string; ghost?: boolean; orange?: boolean }[]) => (
     <>
-      {[...items, ...items].map((w, i) => (
-        <b
-          key={i}
-          className={`${w.ghost ? "-ghost" : ""} ${w.orange ? "-orange" : ""}`}
-        >
-          {w.t}
-        </b>
-      ))}
+      {Array.from({ length: 6 }, () => items)
+        .flat()
+        .map((w, i) => (
+          <b
+            key={i}
+            className={`${w.ghost ? "-ghost" : ""} ${w.orange ? "-orange" : ""}`}
+          >
+            {w.t}
+          </b>
+        ))}
     </>
   );
 
@@ -133,6 +151,13 @@ export function AboutPage() {
             </span>
           </h1>
           <p className="ahero__intro">{t.aboutPage.ahero.intro}</p>
+          <div className="ahero__meta">
+            <span>تهران، ایران</span>
+            <i>·</i>
+            <span>دو پروژه در ماه</span>
+            <i>·</i>
+            <span>پاسخ ۴۸ ساعته</span>
+          </div>
         </div>
         <div className="ahero__right">
           <div className="about__portraitWrap" data-magnet="0.1">
@@ -151,16 +176,39 @@ export function AboutPage() {
         <div className="mq__in">{renderMarquee(t.aboutPage.marquee.b)}</div>
       </div>
 
-      <section className="abio px-[var(--pad)]">
+       <section className="abio px-[var(--pad)]">
         <span className="lbl">{t.aboutPage.abio.label}</span>
         <div className="abio__grid">
           <h2>{t.aboutPage.abio.title}</h2>
           <div className="abio__copy">
-            {t.aboutPage.abio.paragraphs.map((p, i) => (
-              <p key={i} data-words>
-                {p}
-              </p>
-            ))}
+            {t.aboutPage.abio.paragraphs.map((p, i) => {
+              const isFirst = i === 0;
+              const content = isFirst && p.includes("جزئیات واقعاً مهم است") ? (
+                <>
+                  {p.split("جزئیات واقعاً مهم است")[0]}
+                  <em className="o">جزئیات واقعاً مهم است</em>
+                  {p.split("جزئیات واقعاً مهم است")[1]}
+                </>
+              ) : i === 1 && p.includes("فکرِ پشت آن است") ? (
+                <>
+                  {p.split("فکرِ پشت آن است")[0]}
+                  <em className="o">فکرِ پشت آن است</em>
+                  {p.split("فکرِ پشت آن است")[1]}
+                </>
+              ) : (
+                p
+              );
+              return (
+                <React.Fragment key={i}>
+                  <p data-words>{content}</p>
+                  {i === 0 && (
+                    <blockquote className="abio__quote">
+                      جزئیاتِ درست، زبانِ طراحی است.
+                    </blockquote>
+                  )}
+                </React.Fragment>
+              );
+            })}
             <div className="dossier">
               {t.aboutPage.abio.dossier.map((d) => (
                 <div key={d.k}>
@@ -169,6 +217,7 @@ export function AboutPage() {
                 </div>
               ))}
             </div>
+            <span className="abio__sign">— Siteify</span>
           </div>
         </div>
       </section>
@@ -181,8 +230,8 @@ export function AboutPage() {
       />
       <div className="services px-[var(--pad)]" style={{ paddingTop: 0 }}>
         <div className="stats">
-          {t.aboutPage.stats.map((s) => (
-            <div className="stat-card" key={s.l}>
+          {t.aboutPage.stats.map((s, i) => (
+            <div className={`stat-card ${i === 1 ? "-accent" : ""}`} key={s.l}>
               <b className="num" data-count={s.n} data-suffix={s.suffix}>
                 0
               </b>
@@ -195,8 +244,14 @@ export function AboutPage() {
       <PixelStrip tone="toBlack" dir="down" />
 
       <section className="acta">
-        <span className="lbl">{t.aboutPage.acta.label}</span>
-        <a className="acta__roll roll" href={`mailto:${t.footer.email}`} data-magnet="0.06">
+        <div className="acta__head">
+          <span className="lbl">{t.aboutPage.acta.label}</span>
+          <span className="acta__avail">
+            <i />
+            الان پذیرای پروژهٔ جدیدیم
+          </span>
+        </div>
+        <a className="acta__roll roll" href="/contact/" data-magnet="0.06">
           <span className="roll__in">
             <span className="roll__a">{t.aboutPage.acta.talk}</span>
             <span className="roll__b">{t.aboutPage.acta.talk}</span>

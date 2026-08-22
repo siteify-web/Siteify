@@ -8,6 +8,8 @@ import { useWipe } from "@/lib/wipe";
 import { PixelStrip } from "@/components/siteify/PixelStrip";
 
 const toWebp = (src: string) => src.replace(/\.jpg$/, ".webp");
+const FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+const toFa = (n: number) => String(n).replace(/\d/g, (d) => FA_DIGITS[+d]);
 
 /**
  * فهرست کارها — the reference work index: oversized rows with an index,
@@ -57,15 +59,28 @@ export function WorkIndex() {
   return (
     <section ref={root} className="windex" onClick={onNav} aria-label={t.work.label}>
       <div className="windex__head">
-        <span className="lbl">{t.work.label}</span>
+        <span className="windex__head-top">
+          <span className="lbl">{t.work.label}</span>
+          <span className="windex__count num">
+            {toFa(t.work.projects.length).padStart(2, "۰")} پروژه
+          </span>
+        </span>
         <h1>{t.work.title}</h1>
       </div>
       <div>
         {t.work.projects.map((p) => (
           <a key={p.slug} className="wirow" href={`/work/${p.slug}/`} data-cursor={t.cursor.readCase}>
             <span className="wirow__idx num">{p.no}</span>
-            <span className="wirow__name" dir="ltr">
-              {p.title}
+            <span className="wirow__name">
+              <span className="wirow__name-t">
+                {p.titleFa}
+                <span className="wirow__name-ghost" aria-hidden="true">
+                  {p.titleFa}
+                </span>
+              </span>
+              <small className="wirow__sub" dir="ltr">
+                {p.title}
+              </small>
             </span>
             <span className="wirow__thumb">
               <span className="win">
@@ -79,6 +94,9 @@ export function WorkIndex() {
             </span>
             <span className="wirow__cat">{p.category}</span>
             <span className="wirow__year num">{p.year}</span>
+            <span className="wirow__cta" aria-hidden="true">
+              ←
+            </span>
           </a>
         ))}
       </div>

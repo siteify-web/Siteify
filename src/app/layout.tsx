@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Vazirmatn } from "next/font/google";
+import { Vazirmatn, Caveat } from "next/font/google";
 import localFont from "next/font/local";
 import { SmoothScroll } from "@/components/siteify/SmoothScroll";
 import { Preloader } from "@/components/siteify/Preloader";
@@ -19,6 +19,13 @@ const morabba = localFont({
   variable: "--font-morabba",
   src: "../fonts/Morabba-VF.ttf",
   display: "swap",
+});
+
+const caveat = Caveat({
+  variable: "--font-caveat",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "600"],
 });
 
 export const metadata: Metadata = {
@@ -74,7 +81,7 @@ export default function RootLayout({
       <head>
         <meta name="theme-color" content="#0c0c0c" />
       </head>
-      <body className={`${vazir.variable} ${morabba.variable} antialiased bg-background text-foreground`}>
+      <body className={`${vazir.variable} ${morabba.variable} ${caveat.variable} antialiased bg-background text-foreground`}>
         <div className="noise" aria-hidden="true" />
         <Cursor />
         <div
