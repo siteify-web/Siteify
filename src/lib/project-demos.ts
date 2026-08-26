@@ -115,7 +115,7 @@ export const demoHTML = (demo: string, brand: string) => {
             <span><b>سال</b><i>۱۴۰۴</i></span>
             <span><b>مساحت</b><i>۴٬۸۰۰ م²</i></span>
           </div>
-          <img class="demo__archimg" src="/images/Azadi-Tower.png" alt="" aria-hidden="true" />
+          <img class="demo__archimg" src="/images/Azadi-Tower.webp" alt="" aria-hidden="true" />
         </div>`;
     case "fashion":
       return `

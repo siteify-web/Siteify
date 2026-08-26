@@ -10,8 +10,7 @@ import type { NextConfig } from "next";
  */
 const nextConfig: NextConfig = {
   images: {
-    // Keep the existing unoptimized image behavior (no behavioral change).
-    unoptimized: true,
+    formats: ["image/avif", "image/webp"],
   },
   // Preserve the existing trailing-slash URL scheme (/brief/, /work/vaultline/).
   trailingSlash: true,
@@ -42,7 +41,7 @@ const nextConfig: NextConfig = {
           {
             key: "Content-Security-Policy",
             value:
-              "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.gstatic.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
+              "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.gstatic.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'",
           },
         ],
       },

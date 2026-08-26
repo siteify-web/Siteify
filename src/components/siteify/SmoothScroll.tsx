@@ -12,6 +12,7 @@ import { setLenis } from "@/lib/lenis";
 export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
 
     const lenis = new Lenis({
       duration: 1.1,

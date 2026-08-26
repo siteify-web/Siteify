@@ -57,7 +57,14 @@ export function BriefForm({ onDone }: { onDone?: () => void }) {
         const raw = window.localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw) as Partial<BriefData>;
-          setForm((f) => ({ ...f, ...parsed }));
+          // Only accept known string fields — a corrupted/hand-tampered
+          // payload must never inject unknown keys or non-string values.
+          const safe: Partial<BriefData> = {};
+          for (const k of Object.keys(DEFAULTS) as (keyof BriefData)[]) {
+            const v = parsed[k];
+            if (typeof v === "string") safe[k] = v;
+          }
+          setForm((f) => ({ ...f, ...safe }));
         }
       } catch {}
     });

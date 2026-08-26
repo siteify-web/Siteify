@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger } from "@/lib/animations";
 import { getLenis } from "@/lib/lenis";
@@ -57,24 +58,26 @@ export function ProjectGallery({ images, alt }: Props) {
       setIndex(bestIdx);
     };
 
-    // parallax on images
-    const imgs = rail.querySelectorAll("img");
-    imgs.forEach((img) => {
-      gsap.fromTo(
-        img,
-        { yPercent: -4 },
-        {
-          yPercent: 4,
-          ease: "none",
-          scrollTrigger: {
-            trigger: root,
-            start: "top 85%",
-            end: "bottom 15%",
-            scrub: true,
-          },
-        }
-      );
-    });
+    // parallax on images — respect reduced-motion
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const imgs = rail.querySelectorAll("img");
+      imgs.forEach((img) => {
+        gsap.fromTo(
+          img,
+          { yPercent: -4 },
+          {
+            yPercent: 4,
+            ease: "none",
+            scrollTrigger: {
+              trigger: root,
+              start: "top 85%",
+              end: "bottom 15%",
+              scrub: true,
+            },
+          }
+        );
+      });
+    }
 
     const onDown = (e: PointerEvent) => {
       isDown = true;
@@ -180,9 +183,56 @@ export function ProjectGallery({ images, alt }: Props) {
     window.addEventListener("pointermove", onMove, { passive: false });
     window.addEventListener("pointerup", onUp);
     window.addEventListener("pointercancel", onUp);
+    const ro = new ResizeObserver(() => {
+      const { min, max } = bounds();
+      apply(clamp(curX, min, max));
+    });
+    ro.observe(root);
+    ro.observe(rail);
+    // keyboard navigation
+    root.tabIndex = 0;
+    root.setAttribute("role", "region");
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      const figures = Array.from(rail.children) as HTMLElement[];
+      let curIdx = 0;
+      let best = Infinity;
+      for (let i = 0; i < figures.length; i++) {
+        const cand = clamp(root.clientWidth / 2 - (figures[i].offsetLeft + figures[i].offsetWidth / 2), bounds().min, bounds().max);
+        if (Math.abs(cand - curX) < best) {
+          best = Math.abs(cand - curX);
+          curIdx = i;
+        }
+      }
+      const dir = e.key === "ArrowLeft" ? 1 : -1; // RTL visual: ArrowLeft = next
+      const nextIdx = clamp(curIdx + dir, 0, figures.length - 1);
+      const fig = figures[nextIdx];
+      const target = clamp(root.clientWidth / 2 - (fig.offsetLeft + fig.offsetWidth / 2), bounds().min, bounds().max);
+      gsap.to(rail, {
+        x: target,
+        duration: 0.7,
+        ease: "power3.out",
+        onUpdate() {
+          curX = gsap.getProperty(rail, "x") as number;
+          let bIdx = 0;
+          let bBest = Infinity;
+          for (let i = 0; i < figures.length; i++) {
+            const cand2 = clamp(root.clientWidth / 2 - (figures[i].offsetLeft + figures[i].offsetWidth / 2), bounds().min, bounds().max);
+            if (Math.abs(cand2 - curX) < bBest) {
+              bBest = Math.abs(cand2 - curX);
+              bIdx = i;
+            }
+          }
+          setIndex(bIdx);
+        },
+      });
+    };
+    root.addEventListener("keydown", onKey);
+
     const onResize = () => {
       const { min, max } = bounds();
-      apply(clamp(curX, min, max), false);
+      apply(clamp(curX, min, max));
     };
     window.addEventListener("resize", onResize);
     const preventDrag = (e: DragEvent) => e.preventDefault();
@@ -193,6 +243,8 @@ export function ProjectGallery({ images, alt }: Props) {
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onUp);
       window.removeEventListener("resize", onResize);
+      root.removeEventListener("keydown", onKey);
+      ro.disconnect();
       rail.removeEventListener("dragstart", preventDrag);
     };
   }, []);
@@ -209,11 +261,11 @@ export function ProjectGallery({ images, alt }: Props) {
       </div>
       <div ref={rootRef} className="case__gallery" data-gallery-root dir="ltr" aria-label="گالری پروژه">
         <div ref={railRef} className="case__gallery-rail" dir="ltr">
-          {display.map((src, i) => (
-            <figure key={i} className="case__gallery-card" data-gallery-card>
-              <img src={src} alt={i === 0 ? alt : ""} loading="lazy" draggable={false} />
-            </figure>
-          ))}
+        {display.map((src, i) => (
+          <figure key={i} className="case__gallery-card" data-gallery-card>
+            <Image src={src} alt={i === 0 ? alt : ""} fill sizes="(max-width: 640px) 86vw, 58vw" style={{ objectFit: "cover" }} draggable={false} />
+          </figure>
+        ))}
         </div>
       </div>
     </section>

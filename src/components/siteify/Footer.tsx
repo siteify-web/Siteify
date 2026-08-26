@@ -57,7 +57,7 @@ export function Footer() {
             <span className="roll">
               <span className="roll__in">
                 <span className="roll__a">{t.footer.talk}</span>
-                <span className="roll__b">{t.footer.talk}</span>
+                <span className="roll__b">{t.footer.talkHover}</span>
               </span>
             </span>
           </a>

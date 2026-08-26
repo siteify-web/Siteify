@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL, PROJECT_SLUGS } from "@/lib/site";
+import { SITE_URL } from "@/lib/site";
+import { t } from "@/content/copy";
 
 export const revalidate = 86400;
 
@@ -11,8 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/about/`, changeFrequency: "yearly", priority: 0.7 },
     { url: `${base}/brief/`, changeFrequency: "yearly", priority: 0.8 },
     { url: `${base}/contact/`, changeFrequency: "yearly", priority: 0.8 },
-    ...PROJECT_SLUGS.map((slug) => ({
-      url: `${base}/work/${slug}/`,
+    ...t.work.projects.map((p) => ({
+      url: `${base}/work/${p.slug}/`,
       changeFrequency: "yearly" as const,
       priority: 0.9,
     })),

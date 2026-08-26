@@ -204,7 +204,45 @@ const sendToResend = async (
   }
 };
 
+/**
+ * Minimal in-memory rate limiter (per isolated worker instance).
+ * 5 submissions per IP per 10 minutes — enough to stop casual spam floods
+ * without external state. Cloudflare WAF rules remain the real shield.
+ */
+const RATE_LIMIT = 5;
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const hits = new Map<string, number[]>();
+
+function rateLimited(ip: string): boolean {
+  const now = Date.now();
+  const list = (hits.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
+  if (list.length >= RATE_LIMIT) {
+    hits.set(ip, list);
+    return true;
+  }
+  list.push(now);
+  hits.set(ip, list);
+  // opportunistic cleanup
+  if (hits.size > 5000) {
+    for (const [k, v] of hits) {
+      if (v.every((t) => now - t > RATE_WINDOW_MS)) hits.delete(k);
+    }
+  }
+  return false;
+}
+
 export async function POST(request: Request): Promise<Response> {
+  const ip =
+    request.headers.get("cf-connecting-ip") ??
+    request.headers.get("x-forwarded-for")?.split(",")[0].trim() ??
+    "unknown";
+  if (rateLimited(ip)) {
+    return new Response(JSON.stringify({ ok: false, reason: "rate-limited" }), {
+      status: 429,
+      headers: { "Retry-After": "600" },
+    });
+  }
+
   const env: Env = {
     RESEND_API_KEY: process.env.RESEND_API_KEY,
     BRIEF_EMAIL_TO: process.env.BRIEF_EMAIL_TO,

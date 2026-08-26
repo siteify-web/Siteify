@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { gsap } from "@/lib/animations";
@@ -89,7 +90,13 @@ export function WorkIndex() {
                   <i />
                   <i />
                 </span>
-                <img src={toWebp(p.image)} alt={`${p.title} — پیش‌نمایش`} loading="lazy" />
+                <Image
+                  src={toWebp(p.image)}
+                  alt={`${p.title} — پیش‌نمایش`}
+                  fill
+                  sizes="(max-width: 820px) 86vw, 280px"
+                  style={{ objectFit: "cover" }}
+                />
               </span>
             </span>
             <span className="wirow__cat">{p.category}</span>

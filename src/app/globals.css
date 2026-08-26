@@ -558,6 +558,8 @@ body.-menu .burger i:nth-child(2) {
 body.-menu .menu {
   visibility: visible;
   pointer-events: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
 }
 .menu__px {
   position: absolute;
@@ -851,47 +853,6 @@ body.-menu .menu {
   font-weight: 600;
   color: var(--grey-2);
   font-size: 0.95rem;
-}
-
-/* ── Marquee strips (about page) ── */
-.strip {
-  overflow: hidden;
-  white-space: nowrap;
-  direction: ltr;
-  border-block: 1px solid var(--line);
-  padding: 0.9rem 0;
-}
-.strip__track {
-  display: inline-flex;
-  animation: strip-slide 40s linear infinite;
-  will-change: transform;
-}
-.strip--rev .strip__track {
-  animation-direction: reverse;
-}
-.strip__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 1.4rem;
-  padding-inline: 0.7rem;
-  font-size: 0.95rem;
-  color: var(--grey-2);
-}
-@keyframes strip-slide {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .strip__track {
-    animation: none;
-  }
-  .strip {
-    overflow-x: auto;
-  }
 }
 
 /* ── Contact underline inputs ── */
@@ -1268,6 +1229,25 @@ body.-menu .menu {
   font-family: var(--font-vazir), "Vazirmatn", sans-serif;
   white-space: nowrap;
 }
+@media (max-width: 520px) {
+  .idx-scroll {
+    gap: 10px;
+    bottom: 2vh;
+  }
+  .idx-scroll__label {
+    font-size: 0.72rem;
+  }
+  .idx-scroll .scroll-downs {
+    transform: scale(0.5);
+  }
+  .abio__grid h2 {
+    font-size: clamp(26px, 8vw, 72px);
+  }
+  .eye {
+    width: 12vw;
+    height: 12vw;
+  }
+}
 .idx-scroll__label:first-child {
   justify-self: start;
 }
@@ -1358,11 +1338,12 @@ body.-menu .menu {
   position: relative;
 }
 .eye-icon {
-  background: var(--grey);
+  background: #000;
   border-radius: 100%;
   width: 7.8vw;
   height: 7.8vw;
   overflow: hidden;
+  border: 2px solid #6464645c;
 }
 
 @media (max-width: 760px) {
@@ -1374,6 +1355,10 @@ body.-menu .menu {
   .srv__inner p {
     text-align: justify;
     text-align-last: right;
+    text-justify: inter-word;
+    hanging-punctuation: first allow-end;
+    text-wrap: pretty;
+    hyphens: none;
   }
   .idx-item._01,
   .idx-item._02,
@@ -2831,14 +2816,18 @@ body.-menu .menu {
 .foot__talk:hover .roll__in {
   transform: translateY(-1em);
 }
+.foot__talk:hover .roll__b {
+  color: var(--orange);
+}
 .roll__a,
 .roll__b {
   display: block;
   height: 1em;
   line-height: 1;
 }
-.roll__b {
-  color: var(--orange);
+.foot__talk .roll__a,
+.foot__talk .roll__b {
+  color: var(--grey);
 }
 .foot__brief {
   display: inline-flex;
@@ -3446,6 +3435,10 @@ body.-menu .menu {
   touch-action: pan-y;
   direction: ltr;
 }
+.case__gallery:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+}
 .case__gallery:active,
 .case__gallery.-dragging {
   cursor: grabbing;
@@ -3462,6 +3455,7 @@ body.-menu .menu {
   cursor: grabbing;
 }
 .case__gallery-card {
+  position: relative;
   flex: 0 0 clamp(320px, 58vw, 780px);
   aspect-ratio: 16 / 10;
   overflow: hidden;
@@ -3635,6 +3629,12 @@ body.-menu .menu {
   transform: translateY(22%);
   transition: transform 0.5s var(--ease), opacity 0.35s var(--ease);
 }
+@media (max-width: 520px) {
+  .wirow__name-t,
+  .wirow__name-ghost {
+    font-size: clamp(22px, 7vw, 80px);
+  }
+}
 .wirow__sub {
   font-size: 12px;
   font-weight: 600;
@@ -3660,6 +3660,7 @@ body.-menu .menu {
   object-fit: cover;
 }
 .win {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -3859,6 +3860,10 @@ body.-menu .menu {
   font-size: clamp(16px, 1.5vw, 21px);
   max-width: 44ch;
   text-align: justify;
+  text-justify: inter-word;
+  hanging-punctuation: first allow-end;
+  text-wrap: pretty;
+  hyphens: none;
 }
 .ahero__meta {
   display: flex;
@@ -3918,6 +3923,10 @@ body.-menu .menu {
   margin-bottom: 1.1em;
   max-width: 52ch;
   text-align: justify;
+  text-justify: inter-word;
+  hanging-punctuation: first allow-end;
+  text-wrap: pretty;
+  hyphens: none;
 }
 .abio__copy p .w {
   display: inline-block;
@@ -4186,7 +4195,20 @@ body.-menu .menu {
     display: none;
   }
   .brief-rail {
+    display: flex;
     gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 4px;
+  }
+  .brief-rail::-webkit-scrollbar {
+    display: none;
+  }
+  .brief-rail__step {
+    scroll-snap-align: start;
+    flex: 0 0 auto;
+    min-width: 72px;
   }
 }
 

@@ -66,6 +66,7 @@ export type Dict = {
   footer: {
     label: string;
     talk: string;
+    talkHover: string;
     emailLabel: string;
     email: string;
     briefCta: string;
@@ -424,6 +425,7 @@ export const t: Dict = {
   footer: {
     label: "کاری جدی داری؟",
     talk: "بزن بریم صحبت کنیم",
+    talkHover: "همین حالا شروعش کنیم",
     emailLabel: "ایمیل",
     email: "hello@siteify.ir",
     briefCta: "بریف بفرست",
@@ -451,8 +453,15 @@ export const t: Dict = {
         category: "پلتفرم هوشمند مچ‌میکر + برند",
         year: "۱۴۰۴",
         result: "٪۴۱۸+ ساین‌آپ ترکیبی و ۳ برابر افزایش نرخ مچ موفق",
-        brief: "بازطراحی درِ ورودی یک پلتفرم دو-طرفه که باید هم کریتور و هم برند را در ۵ ثانیه قانع می‌کرد — مچ‌میکر AI که به‌جای شانس، داده‌ها را می‌فروشد.",
+        brief: "«طراحی دوبارهٔ تجربهٔ یک مچ‌میکر هوش مصنوعی که کریتورها و برندها را بر اساس داده واقعی به هم میرساند — نه شانس. نتیجه: قانع کردن هر دو طرف در همان ۵ ثانیه اول.»",
         image: "/work/adsify-preview.webp",
+        gallery: [
+          "/work/adsify/adsify-1.webp",
+          "/work/adsify/adsify-2.webp",
+          "/work/adsify/adsify-3.webp",
+          "/work/adsify/adsify-4.webp",
+          "/work/adsify/adsify-6.webp",
+        ],
         slug: "adsify",
         services: ["استراتژی تبدیل", "کپی نهایی", "طراحی", "بیلد و دیپلوی"],
         link: "https://adsify.com",
@@ -494,6 +503,11 @@ export const t: Dict = {
         result: "۳ برابر افزایش تماس‌های پروژه و ۸۵٪ رشد ترافیک ارگانیک",
         brief: "طراحی سایت شرکتی که باید اعتماد کارفرماهای بزرگ را جلب می‌کرد — نمایش کیفیت ساخت، تخصص فنی و پرستیژ معماری به‌جای شعار و رزومه‌های خشک.",
         image: "/work/mabnasazan-preview.webp",
+        gallery: [
+          "/work/mabnasazan/mabnasazan-1.webp",
+          "/work/mabnasazan/mabnasazan-2.webp",
+          "/work/mabnasazan/mabnasazan-3.webp",
+        ],
         slug: "mabnasazan",
         services: ["استراتژی برند", "طراحی", "تولید محتوا و عکاسی معماری", "بیلد و دیپلوی"],
         link: "https://mabnasazan.ir",
@@ -535,6 +549,13 @@ export const t: Dict = {
         result: "۲.۵ برابر ROAS و ۴۰٪ افزایش سبد خرید",
         brief: "لندینگ و سیستم موشن برای برند پوشاک کامل در بازاری اشباع — اعتماد با نمایش کیفیت و سبک زندگی ساخته می‌شد، نه با تخفیف.",
         image: "/work/paladium-preview.webp",
+        gallery: [
+          "/work/paladium/paladium-1.webp",
+          "/work/paladium/paladium-2.webp",
+          "/work/paladium/paladium-3.webp",
+          "/work/paladium/paladium-4.webp",
+          "/work/paladium/paladium-5.webp",
+        ],
         slug: "paladium",
         services: ["سیستم برند", "طراحی", "موشن"],
         link: "https://paladium.com",
@@ -576,6 +597,7 @@ export const t: Dict = {
         result: "کاهش ۶۰٪ نرخ مرجوعی و افزایش ۳۵٪ فروش در ماه اول",
         brief: "طراحی تجربه‌ای لوکس، راحت و مطمئن برای خرید آنلاین لباس زیر — با تمرکز بر راهنمای سایز دقیق، حفظ حریم خصوصی و حس خوب خرید.",
         image: "/work/elaroze-preview.webp",
+        gallery: ["/work/elaroze/elaroze-1.webp", "/work/elaroze/elaroze-2.webp"],
         slug: "elaroze",
         services: ["استراتژی تجربه کاربری", "تولید محتوا و کپی‌رایتینگ", "طراحی رابط کاربری", "توسعه فروشگاه"],
         link: "https://elaroze.ir",

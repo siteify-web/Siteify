@@ -1,12 +1,5 @@
 export const SITE_URL = "https://siteify.ir";
 
-export const PROJECT_SLUGS = [
-  "vaultline",
-  "promptforge",
-  "haloskin",
-  "carbontrail",
-] as const;
-
 export type SocialKey = "instagram" | "x" | "linkedin" | "dribbble";
 
 export const SOCIAL_URLS: Record<SocialKey, string> = {
