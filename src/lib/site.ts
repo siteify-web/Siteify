@@ -3,8 +3,8 @@ export const SITE_URL = "https://siteify.ir";
 export type SocialKey = "instagram" | "x" | "linkedin" | "dribbble";
 
 export const SOCIAL_URLS: Record<SocialKey, string> = {
-  instagram: "https://instagram.com/siteify.studio",
-  x: "https://x.com/siteify.studio",
+  instagram: "https://instagram.com/siteify.web",
+  x: "https://x.com/siteify.web",
   linkedin: "https://linkedin.com/company/siteify",
   dribbble: "https://dribbble.com/siteify",
 };
