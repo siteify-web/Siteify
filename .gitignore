@@ -29,3 +29,6 @@ tsconfig.tsbuildinfo
 
 # opennext build output
 .open-next/
+
+#codegraph
+graphify-out/
