@@ -121,34 +121,49 @@ export function MenuOverlay({ open, onClose }: { open: boolean; onClose: () => v
     setMenu(open);
   }, [open, setMenu]);
 
-  // Route away with the wipe transition.
+  // Route away with the wipe transition. The menu closes and the route swaps
+  // underneath the opaque cover, so the previous page never flashes in between.
   const go = (e: React.MouseEvent<HTMLAnchorElement>, href: string, label: string) => {
     e.preventDefault();
-    onClose();
+    const scroll = (id: string) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const lenis = getLenis();
+      if (lenis) lenis.scrollTo(el);
+      else el.scrollIntoView({ behavior: "smooth" });
+    };
+    const scrollWhenReady = (id: string) => {
+      let tries = 0;
+      const tick = () => {
+        if (document.getElementById(id)) scroll(id);
+        else if (++tries < 40) setTimeout(tick, 50);
+      };
+      tick();
+    };
     if (href.startsWith("/#")) {
       const id = href.slice(2);
-      const scroll = () => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const lenis = getLenis();
-        if (lenis) lenis.scrollTo(el);
-        else el.scrollIntoView({ behavior: "smooth" });
-      };
-      if (pathname === "/") {
-        setTimeout(scroll, 380);
+      if (!wipe) {
+        onClose();
+        if (pathname !== "/") router.push("/");
+        setTimeout(() => scroll(id), 450);
         return;
       }
-      setTimeout(() => {
-        wipe?.(label, () => {
-          router.push("/");
-          setTimeout(scroll, 450);
-        });
-      }, 360);
+      wipe(label, () => {
+        onClose();
+        if (pathname !== "/") router.push("/");
+        scrollWhenReady(id);
+      });
       return;
     }
-    setTimeout(() => {
-      wipe?.(label, () => router.push(href));
-    }, 360);
+    if (!wipe) {
+      onClose();
+      router.push(href);
+      return;
+    }
+    wipe(label, () => {
+      onClose();
+      router.push(href);
+    });
   };
 
   return (
