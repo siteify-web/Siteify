@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/animations";
 
 /**
- * بریف — the brief page hero: label marker, Morabba display title split
- * into masked lines (last line in the site's fire orange), muted subtitle.
+ * بریف — the brief page hero: label marker, Morabba display title on one
+ * masked line (tail in the site's fire orange), muted subtitle.
  */
 export function BriefHero({
   label,
@@ -53,16 +53,17 @@ export function BriefHero({
       <div className="mx-auto max-w-[880px]">
         <span className="lbl">{label}</span>
         <h1 className="brief__title">
-          {lineA && (
-            <span className="line">
-              <span>{lineA}</span>
+          <span className="line">
+            <span>
+              {lineA}
+              {lineB && (
+                <>
+                  {" "}
+                  <b className="accent">{lineB}</b>
+                </>
+              )}
             </span>
-          )}
-          {lineB && (
-            <span className="line">
-              <span>{lineB}</span>
-            </span>
-          )}
+          </span>
         </h1>
         <p className="brief__sub">{subtitle}</p>
       </div>

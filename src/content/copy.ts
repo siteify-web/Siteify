@@ -24,6 +24,7 @@ export type Dict = {
     scroll: string;
     brand: string;
     tagline: string;
+    status: string[];
   };
   manifesto: {
     label: string;
@@ -36,6 +37,7 @@ export type Dict = {
     keepScrolling: string;
     allWork: string;
     allWorkCount: string;
+    viewCase: string;
     of: string;
   };
   aboutTeaser: {
@@ -74,11 +76,11 @@ export type Dict = {
     elsewhere: string;
     status: string;
     statusValue: string;
+    statusNote: string;
     backTop: string;
     bottomLeft: string;
     bottomMid: string;
     bottomRight: string;
-    wordmark: string;
   };
   work: {
     label: string;
@@ -284,7 +286,7 @@ export const t: Dict = {
     sayHi: "سلام کن",
     elsewhere: "جاهای دیگر",
     status: "وضعیت",
-    statusValue: "ماهی فقط دو پروژه می‌پذیریم",
+    statusValue: "پذیرش پروژه باز است",
     bottomLeft: "© ۱۴۰۵ سایتیفای",
     bottomRight: "طراحی وب — از ۱۴۰۱",
   },
@@ -300,6 +302,11 @@ export const t: Dict = {
     scroll: "اسکرول",
     brand: "Siteify Studio",
     tagline: "لندینگ‌پیج اختصاصی",
+    status: [
+      "پذیرش پروژه باز است",
+      "تا دو هفتهٔ دیگر جا داریم",
+      "تهران · ریموت · از ۱۴۰۱",
+    ],
   },
   manifesto: {
     label: "مانیفست",
@@ -360,6 +367,7 @@ export const t: Dict = {
     keepScrolling: "ادامه بده",
     allWork: "همهٔ کارها",
     allWorkCount: "۳",
+    viewCase: "مشاهدهٔ پرونده",
     of: "/",
   },
   aboutTeaser: {
@@ -424,20 +432,20 @@ export const t: Dict = {
   },
   footer: {
     label: "کاری جدی داری؟",
-    talk: "بزن بریم صحبت کنیم",
-    talkHover: "همین حالا شروعش کنیم",
+    talk: "بریم صحبت کنیم؟",
+    talkHover: "بله بزن بریم",
     emailLabel: "ایمیل",
     email: "hello@siteify.ir",
     briefCta: "بریف بفرست",
     sitemap: "نقشهٔ سایت",
     elsewhere: "جاهای دیگر",
     status: "وضعیت",
-    statusValue: "ماهی فقط دو پروژه می‌پذیریم",
+    statusValue: "پذیرش پروژه باز است",
+    statusNote: "پاسخ‌گویی کمتر از ۲۴ ساعت",
     backTop: "بالا",
     bottomLeft: "© ۱۴۰۵ سایتیفای",
     bottomMid: "Siteify Studio",
     bottomRight: "برای ساختنِ تفاوت",
-    wordmark: "Siteify.",
   },
   work: {
     label: "همهٔ کارها",
@@ -764,7 +772,7 @@ export const t: Dict = {
     copy: "کپی",
     copied: "کپی شد",
     status: "وضعیت",
-    statusValue: "ماهی فقط دو پروژه می‌پذیریم",
+    statusValue: "پذیرش پروژه باز است",
     responseTime: "پاسخ تا ۴۸ ساعت",
     quickTitle: "یک پیام سریع",
     nameLabel: "اسم",
@@ -796,7 +804,7 @@ export const t: Dict = {
   },
   brief: {
     label: "بریف",
-    title: "بگو چه می‌سازی.",
+    title: "بگو چی می‌سازی؟",
     subtitle:
       "۵ مرحله، ۵ دقیقه. هرچه دقیق‌تر بگویی، جواب بهتری می‌گیری. بریفت را می‌توانی وسط راه رها کنی؛ ما نگهش می‌داریم.",
     steps: {

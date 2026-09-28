@@ -17,6 +17,8 @@ export function Manifesto() {
     start: "top 82%",
     end: "bottom 45%",
     dim: 0.14,
+    duration: 0.22,
+    stagger: 0.05,
   });
 
   return (

@@ -8,21 +8,23 @@ import { WipeContext } from "@/lib/wipe";
 
 /**
  * Pixel-wipe page transitions. Provider + overlay: a viewport grid of cells
- * lights up (random stagger), a label flashes, the swap runs underneath,
- * then the cells dissolve. Mirrors the reference `transitionTo`.
+ * lights up (random stagger), the swap runs underneath, then the cells
+ * dissolve. When invoked from the orange menu, a black underlay snaps in
+ * first so the orange cells read against black exactly like they do on
+ * the dark pages.
  */
 export function PixelWipe({ children }: { children: React.ReactNode }) {
   const overlayRef = useRef<HTMLDivElement>(null);
-  const labelRef = useRef<HTMLSpanElement>(null);
+  const pxRef = useRef<HTMLDivElement>(null);
   const busyRef = useRef(false);
 
   useEffect(() => {
-    const overlay = overlayRef.current;
-    if (!overlay) return;
+    const px = pxRef.current;
+    if (!px) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let cells: HTMLElement[] = [];
     const build = () => {
-      cells = buildPixelGrid(overlay, { gap: 110 });
+      cells = buildPixelGrid(px, { gap: 110 });
     };
     build();
     addEventListener("resize", build);
@@ -40,19 +42,22 @@ export function PixelWipe({ children }: { children: React.ReactNode }) {
       return;
     }
     busyRef.current = true;
+    const bg = overlay.querySelector<HTMLElement>(".wipe__bg");
     const cells = Array.from(overlay.querySelectorAll<HTMLElement>("i"));
-    const labelEl = labelRef.current;
-    if (!cells.length) {
+    if (!cells.length || !bg) {
       swap();
       busyRef.current = false;
       return;
     }
-    if (labelEl) labelEl.textContent = label;
     const toTop = () => {
       const lenis = getLenis();
       if (lenis) lenis.scrollTo(0, { immediate: true });
       else window.scrollTo(0, 0);
     };
+    // from the orange menu: black underlay so the orange cells read
+    if (document.body.classList.contains("-menu")) {
+      gsap.set(bg, { opacity: 1 });
+    }
     gsap
       .timeline({ onComplete: () => (busyRef.current = false) })
       .to(cells, {
@@ -60,24 +65,24 @@ export function PixelWipe({ children }: { children: React.ReactNode }) {
         duration: 0.02,
         stagger: { amount: 0.45, from: "random" },
       })
-      .to(labelEl, { opacity: 1, duration: 0.18 }, "-=.2")
       .add(() => {
         swap();
         toTop();
       }, "+=.05")
-      .to(labelEl, { opacity: 0, duration: 0.15 }, "+=.15")
       .to(cells, {
         opacity: 0,
         duration: 0.02,
         stagger: { amount: 0.45, from: "random" },
-      });
+      }, "+=.3")
+      .to(bg, { opacity: 0, duration: 0.3 }, "<");
   }, []);
 
   return (
     <WipeContext.Provider value={wipe}>
       {children}
       <div ref={overlayRef} className="wipe" aria-hidden="true">
-        <span ref={labelRef} className="wipe__label" />
+        <div className="wipe__bg" />
+        <div ref={pxRef} className="wipe__px" />
       </div>
     </WipeContext.Provider>
   );

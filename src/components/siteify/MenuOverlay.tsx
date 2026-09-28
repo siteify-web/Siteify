@@ -171,7 +171,11 @@ export function MenuOverlay({ open, onClose }: { open: boolean; onClose: () => v
       <div ref={pxRef} className="menu__px" />
       <div ref={innerRef} className="menu__inner">
         <div className="menu__grid">
-          <nav className="menu__nav" aria-label="منوی اصلی">
+          <div className="menu__col">
+            <div className="menu__title" aria-hidden="true">
+              {t.menu.title}
+            </div>
+            <nav className="menu__nav" aria-label="منوی اصلی">
             {t.menu.items.map((item) => {
               const active = item.href === activeHref;
               return (
@@ -201,7 +205,8 @@ export function MenuOverlay({ open, onClose }: { open: boolean; onClose: () => v
                 </a>
               );
             })}
-          </nav>
+            </nav>
+          </div>
           <div className="menu__aside">
             <div className="grp">
               <small>{t.menu.sayHi}</small>
@@ -230,7 +235,6 @@ export function MenuOverlay({ open, onClose }: { open: boolean; onClose: () => v
                 href="/contact/"
                 onClick={(e) => go(e, "/contact/", t.menu.items[3].label)}
               >
-                <span className="pulse" aria-hidden="true" />
                 {t.menu.statusValue}
               </a>
             </div>
@@ -239,14 +243,19 @@ export function MenuOverlay({ open, onClose }: { open: boolean; onClose: () => v
         <div className="menu__foot">
           <span>{t.menu.bottomLeft}</span>
           <span>{t.menu.bottomRight}</span>
-          {isHydrated && (
-            <span className="menu__date" dir="rtl">
-              {new Intl.DateTimeFormat("fa-IR", {
-                day: "numeric",
-                month: "long",
-              }).format(new Date())}
+          <span className="menu__meta">
+            <span className="menu__esc">
+              <kbd>Esc</kbd> = بستن
             </span>
-          )}
+            {isHydrated && (
+              <span className="menu__date" dir="rtl">
+                {new Intl.DateTimeFormat("fa-IR", {
+                  day: "numeric",
+                  month: "long",
+                }).format(new Date())}
+              </span>
+            )}
+          </span>
         </div>
       </div>
     </div>

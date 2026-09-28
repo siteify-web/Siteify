@@ -67,8 +67,8 @@ export function AboutPage() {
         });
         gsap.from(".ahero__right .about__portraitWrap", {
           clipPath: "inset(100% 0 0 0)",
-          duration: 1.1,
-          ease: "power4.inOut",
+          duration: 0.85,
+          ease: "power3.out",
           delay: 0.3,
         });
         gsap.fromTo(

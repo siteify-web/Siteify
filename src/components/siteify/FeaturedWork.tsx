@@ -41,6 +41,7 @@ export function FeaturedWork() {
     const fullHTML = (p: (typeof projects)[number], i: number) => {
       const skin = SKINS[p.slug] ?? SKINS.default;
       const vars = `--p-bg:${skin.bg};--p-ink:${skin.ink};--p-accent:${skin.accent};--p-dim:${skin.dim};--p-line:${skin.line}`;
+      const num = `${toFa(i + 1).padStart(2, "۰")} / ${toFa(N).padStart(2, "۰")}`;
       return `
       <a class="wfull" data-pid="${p.slug}" data-cursor="${t.cursor.readCase}" href="/work/${p.slug}/" aria-label="${p.title} — باز کردن پرونده" style="${vars}">
         <div class="wfull__demo" style="background:var(--p-bg)">
@@ -48,8 +49,10 @@ export function FeaturedWork() {
           <div class="demo__page" style="color:var(--p-ink)" aria-hidden="true">${demoHTML(skin.demo, skin.brand)}</div>
         </div>
         <span class="wfull__ui">
-          <span class="wfull__tags">${p.category}<i>·</i>${p.year}</span>
+          <span class="wfull__tags"><b class="wfull__num">${num}</b>${p.category}<i>·</i>${p.year}</span>
           <span class="wfull__name">${p.titleFa}<span class="wfull__name-ghost" aria-hidden="true">${p.titleFa}</span></span>
+          <span class="wfull__result">${p.result}</span>
+          <span class="wfull__cta">${t.featured.viewCase} <b>↗</b></span>
         </span>
       </a>`;
     };
@@ -103,22 +106,36 @@ export function FeaturedWork() {
           </span>
           <span class="mslide__foot">
             <span class="mslide__name">${p.titleFa}<span class="mslide__name-ghost" aria-hidden="true">${p.titleFa}</span></span>
-            <span class="mslide__cta">${t.featured.allWork} <b>↗</b></span>
+            <span class="mslide__result">${p.result}</span>
+            <span class="mslide__cta">${t.featured.viewCase} <b>↗</b></span>
           </span>`;
       ms.appendChild(a);
     });
     wshow.insertAdjacentElement("afterend", ms);
 
-    // Counter + hint overlays
+    // Counter, progress segments + hint overlays
     const count = document.createElement("div");
     count.className = "wshow__count";
     const b = document.createElement("b");
     b.textContent = toFa(1).padStart(2, "۰");
     count.appendChild(b);
     count.appendChild(document.createTextNode(` / ${toFa(N).padStart(2, "۰")}`));
+    const segs = document.createElement("div");
+    segs.className = "wshow__segs";
+    const segEls = Array.from({ length: N }, (_, j) => {
+      const s = document.createElement("i");
+      if (j === 0) s.className = "on";
+      segs.appendChild(s);
+      return s;
+    });
     const hint = document.createElement("div");
     hint.className = "wshow__hint";
     hint.textContent = t.featured.keepScrolling;
+    const hintArrow = document.createElement("b");
+    hintArrow.className = "wshow__hintArrow";
+    hintArrow.textContent = "↓";
+    hint.appendChild(hintArrow);
+    count.appendChild(segs);
     wshow.appendChild(count);
     wshow.appendChild(hint);
 
@@ -159,6 +176,7 @@ export function FeaturedWork() {
             onUpdate(self) {
               const i = Math.min(N - 1, Math.round(self.progress * (N - 1)));
               b.textContent = toFa(i + 1).padStart(2, "۰");
+              segEls.forEach((s, j) => s.classList.toggle("on", j === i));
             },
           },
         });
@@ -180,6 +198,22 @@ export function FeaturedWork() {
             );
         }
         tl.to({}, { duration: 0.55 });
+
+        // titles lag behind the mockups — depth without gimmick
+        gsap.fromTo(
+          ".wfull__ui",
+          { yPercent: -5 },
+          {
+            yPercent: 5,
+            ease: "none",
+            scrollTrigger: {
+              trigger: wshow,
+              start: "top top",
+              end: `+=${N * 100}%`,
+              scrub: true,
+            },
+          }
+        );
       }, wshow);
       return () => ctx.revert();
     });
@@ -210,6 +244,7 @@ export function FeaturedWork() {
       colR.innerHTML = "";
       ms.remove();
       count.remove();
+      segs.remove();
       hint.remove();
     };
   }, [N, projects, t, wipe, router]);

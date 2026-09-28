@@ -1,26 +1,79 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap } from "@/lib/animations";
+import { gsap, ScrollTrigger } from "@/lib/animations";
 import { t } from "@/content/copy";
 
 /**
- * Hero — a rogidsgn-style opening: three giant stacked lines that rise in
- * from below after the preloader, an eye that tracks the cursor inside line 2
- * and a beating heart in line 3, brand + scroll cue at the bottom.
+ * Hero — three giant masked lines rise after the preloader pixel burst,
+ * the eye tracks the cursor, blinks on its own and glances down while
+ * scrolling, the heart beats and a centered dot grid glows behind it all.
  */
 export function Hero() {
   const root = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
+    const heroEl = root.current;
+    if (!heroEl) return;
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const ctx = gsap.context(() => {
-        // beating heart
-        const heart = root.current?.querySelector(".idx-heart svg");
-        if (heart) {
-          gsap.fromTo(
+        const q = (s: string) =>
+          gsap.utils.toArray<HTMLElement>(s, heroEl);
+
+        // ── entrance: from-state, hidden until siteify:hero-in ──
+        const rows = q(".idx-box > *");
+        const subs = q("[data-idx-fade]");
+        const bar = q(".idx-scroll");
+        const eye = q(".eye");
+        const heart = q(".idx-heart");
+        gsap.set(rows, { yPercent: 115 });
+        gsap.set(subs, { y: 16, opacity: 0 });
+        gsap.set(bar, { y: 24, opacity: 0 });
+        gsap.set(eye, { scale: 0.55, opacity: 0 });
+        gsap.set(heart, { scale: 0 });
+
+        const enter = gsap
+          .timeline({ paused: true })
+          .to(rows, {
+            yPercent: 0,
+            duration: 1,
+            ease: "power4.out",
+            stagger: 0.1,
+          })
+          .to(
+            eye,
+            { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.7)" },
+            0.75
+          )
+          .to(
             heart,
+            { scale: 1, duration: 0.5, ease: "back.out(2)" },
+            0.95
+          )
+          .to(
+            subs,
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.6,
+              ease: "power3.out",
+              stagger: 0.08,
+            },
+            0.6
+          )
+          .to(bar, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.9);
+
+        const onHeroIn = () => enter.play();
+        window.addEventListener("siteify:hero-in", onHeroIn);
+        // returning via client navigation: no preloader on screen → play now
+        if (!document.querySelector(".preloader")) enter.play();
+
+        // beating heart
+        const heartSvg = heroEl.querySelector(".idx-heart svg");
+        if (heartSvg) {
+          gsap.fromTo(
+            heartSvg,
             { scale: 1 },
             {
               scale: 1.18,
@@ -33,33 +86,102 @@ export function Hero() {
           );
         }
 
-        // eye follows the cursor (reference: pupil ±30% X / ±28% Y, socket ±5%)
-        const socket = root.current?.querySelector(".eye-box");
-        const pupil = root.current?.querySelector(".eye-oo");
+        // ── eye: cursor tracking + scroll glance, one merged apply ──
+        const socket = heroEl.querySelector(".eye-box");
+        const pupil = heroEl.querySelector(".eye-oo");
+        let nx = 0;
+        let ny = 0;
+        let sp = 0;
+        const applyLook = () => {
+          if (pupil instanceof HTMLElement)
+            gsap.to(pupil, {
+              x: nx * 30,
+              y: ny * 28 + sp * 12,
+              duration: 0.4,
+              ease: "power2.out",
+              overwrite: "auto",
+            });
+          if (socket instanceof HTMLElement)
+            gsap.to(socket, {
+              x: nx * 5,
+              y: ny * 5 + sp * 4,
+              duration: 0.6,
+              ease: "power2.out",
+              overwrite: "auto",
+            });
+        };
+
+        // ── random blink (the black .eye-icon behind reads as socket) ──
+        const blinkTargets = q(".eye-box, .eye-oo");
+        let blinkCall: gsap.core.Tween | null = null;
+        const doBlink = () => {
+          gsap
+            .timeline()
+            .to(blinkTargets, {
+              scaleY: 0.06,
+              duration: 0.07,
+              ease: "power2.in",
+              transformOrigin: "center",
+            })
+            .to(blinkTargets, {
+              scaleY: 1,
+              duration: 0.12,
+              ease: "power2.out",
+            });
+          blinkCall = gsap.delayedCall(gsap.utils.random(3.5, 8), doBlink);
+        };
+        blinkCall = gsap.delayedCall(gsap.utils.random(3, 6), doBlink);
+
+        // ── eye follows the cursor ──
         const onMove = (e: MouseEvent) => {
-          if (!(socket instanceof HTMLElement) || !(pupil instanceof HTMLElement))
-            return;
-          const nx = (e.clientX / window.innerWidth) * 2 - 1;
-          const ny = (e.clientY / window.innerHeight) * 2 - 1;
-          gsap.to(pupil, {
-            x: nx * 30,
-            y: ny * 28,
-            duration: 0.4,
-            ease: "power2.out",
-          });
-          gsap.to(socket, {
-            x: nx * 5,
-            y: ny * 5,
-            duration: 0.6,
-            ease: "power2.out",
-          });
+          nx = (e.clientX / window.innerWidth) * 2 - 1;
+          ny = (e.clientY / window.innerHeight) * 2 - 1;
+          applyLook();
         };
         window.addEventListener("mousemove", onMove);
 
+        // scroll progress feeds the same eye apply
+        const st = ScrollTrigger.create({
+          trigger: heroEl,
+          start: "top top",
+          end: "bottom top",
+          onUpdate: (self) => {
+            sp = self.progress;
+            applyLook();
+          },
+        });
+
+        // ── live status in the bottom bar ──
+        const statusEl = heroEl.querySelector(".idx-status-text");
+        let si = 0;
+        let rotCall: gsap.core.Tween | null = null;
+        const rotate = () => {
+          if (statusEl instanceof HTMLElement) {
+            gsap
+              .timeline()
+              .to(statusEl, {
+                y: -6,
+                opacity: 0,
+                duration: 0.28,
+                ease: "power2.in",
+              })
+              .add(() => {
+                si = (si + 1) % t.hero.status.length;
+                statusEl.textContent = t.hero.status[si];
+              })
+              .fromTo(
+                statusEl,
+                { y: 6, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.32, ease: "power2.out" }
+              );
+          }
+          rotCall = gsap.delayedCall(3.5, rotate);
+        };
+        rotCall = gsap.delayedCall(4, rotate);
+
         // subtle counter-scroll drift on the lines, mirrored for RTL
         const dir = document.documentElement.dir === "rtl" ? -1 : 1;
-        const heroEl = root.current;
-        gsap.utils.toArray<HTMLElement>(".idx-box").forEach((el, i) => {
+        q(".idx-box").forEach((el, i) => {
           const drift = [-4, 3, -2][i] ?? 0;
           gsap.to(el, {
             xPercent: drift * dir,
@@ -75,6 +197,10 @@ export function Hero() {
 
         return () => {
           window.removeEventListener("mousemove", onMove);
+          window.removeEventListener("siteify:hero-in", onHeroIn);
+          blinkCall?.kill();
+          rotCall?.kill();
+          st.kill();
         };
       }, root);
       return () => ctx.revert();
@@ -84,6 +210,7 @@ export function Hero() {
 
   return (
     <section ref={root} className="hero" aria-label="سایتیفای">
+      <div className="idx-grid" aria-hidden="true" />
       <div className="idx">
         {/* line 1 — سایتی می‌سازیم */}
         <div className="idx-item _01">
@@ -164,7 +291,10 @@ export function Hero() {
             <div className="scroller" />
           </div>
         </div>
-        <span className="idx-scroll__label">{t.hero.tagline}</span>
+        <span className="idx-scroll__label idx-scroll__status">
+          <i className="status-dot" aria-hidden="true" />
+          <span className="idx-status-text">{t.hero.status[0]}</span>
+        </span>
       </div>
     </section>
   );

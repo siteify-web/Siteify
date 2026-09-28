@@ -40,7 +40,14 @@ export function splitWords(el: HTMLElement): HTMLElement[] {
  */
 export function useWordScrub<T extends HTMLElement = HTMLElement>(
   ref: React.RefObject<T | null>,
-  opts?: { selector?: string; start?: string; end?: string; dim?: number }
+  opts?: {
+    selector?: string;
+    start?: string;
+    end?: string;
+    dim?: number;
+    duration?: number;
+    stagger?: number;
+  }
 ) {
   useEffect(() => {
     const root = ref.current;
@@ -49,6 +56,8 @@ export function useWordScrub<T extends HTMLElement = HTMLElement>(
     const start = opts?.start ?? "top 82%";
     const end = opts?.end ?? "bottom 45%";
     const dim = opts?.dim ?? 0.12;
+    const duration = opts?.duration ?? 0.5;
+    const stagger = opts?.stagger ?? 0.04;
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const ctx = gsap.context(() => {
@@ -59,8 +68,9 @@ export function useWordScrub<T extends HTMLElement = HTMLElement>(
             { opacity: dim },
             {
               opacity: 1,
+              duration,
               ease: "none",
-              stagger: 0.04,
+              stagger,
               scrollTrigger: { trigger: p, start, end, scrub: true },
             }
           );
@@ -69,7 +79,15 @@ export function useWordScrub<T extends HTMLElement = HTMLElement>(
       return () => ctx.revert();
     });
     return () => mm.revert();
-  }, [ref, opts?.selector, opts?.start, opts?.end, opts?.dim]);
+  }, [
+    ref,
+    opts?.selector,
+    opts?.start,
+    opts?.end,
+    opts?.dim,
+    opts?.duration,
+    opts?.stagger,
+  ]);
 }
 
 /** Animated count-up for [data-count] elements in the ref scope. */

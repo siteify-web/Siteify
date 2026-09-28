@@ -34,18 +34,18 @@ export function AboutTeaser() {
       const ctx = gsap.context(() => {
         gsap.from(".about__left h2 .line > span", {
           yPercent: 115,
-          duration: 1,
+          duration: 0.9,
           ease: "power4.out",
-          stagger: 0.1,
-          scrollTrigger: { trigger: root.current, start: "top 72%" },
+          stagger: 0.08,
+          scrollTrigger: { trigger: root.current, start: "top 85%" },
         });
         gsap.from(".about__portraitWrap", {
           clipPath: "inset(100% 0 0 0)",
-          duration: 1.1,
-          ease: "power4.inOut",
+          duration: 0.85,
+          ease: "power3.out",
           scrollTrigger: {
             trigger: ".about__portraitWrap",
-            start: "top 88%",
+            start: "top 95%",
           },
         });
         gsap.fromTo(

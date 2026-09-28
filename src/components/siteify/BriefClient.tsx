@@ -10,7 +10,7 @@ const STORAGE_KEY = "siteify-brief";
 /**
  * بریف — page body. Holds the done state so the hero switches to the
  * success message once the brief is sent (instead of keeping the stale
- * "بگو چه می‌سازی." title above the confirmation).
+ * "بگو چی می‌سازی؟" title above the confirmation).
  */
 export function BriefClient() {
   const [done, setDone] = useState(false);
